@@ -22,7 +22,7 @@ const title = "Products — Imtiyaz Sayyid";
  * Bump ?v= when the image changes, so link previews fetch the new one.
  */
 const previewImage = {
-  url: "/og-products.jpg?v=2",
+  url: "/og-products.jpg?v=3",
   width: 1200,
   height: 630,
   alt: "ImtClinic's home screen: today's appointments, the waiting queue and money collected",
