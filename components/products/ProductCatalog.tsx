@@ -238,28 +238,33 @@ function ProductTile({ product }: { product: Product }) {
           ))}
         </ul>
 
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-5 border-t border-line pt-6 md:mt-auto">
-          <p>
-            <span className="font-display text-[30px] leading-none">{product.price}</span>
-            <span className="ml-1 text-[15px] text-muted">{product.per}</span>
-            <span className="mt-1.5 block text-[13px] text-muted">{product.trial}</span>
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            <a
-              href={product.signupUrl}
-              {...trackClick("product_click", { product: product.id, action: "start_trial" })}
-              className="btn bg-navy text-white hover:bg-navy-deep hover:text-white"
-            >
-              Start free trial
-            </a>
-            <a
-              href={product.url}
-              {...trackClick("product_click", { product: product.id, action: "learn_more" })}
-              className="btn text-ink shadow-[inset_0_0_0_1px_#cfc8ba] hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--color-ink)]"
-            >
-              Learn more
-              <span className="sr-only"> about {product.name}</span>
-            </a>
+        {/* mt-auto pins the price row to the bottom when tiles in a row
+            differ in height; pt-7 keeps a real gap above the divider even
+            when there's no spare height for mt-auto to use. */}
+        <div className="mt-auto pt-7">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5 border-t border-line pt-6">
+            <p>
+              <span className="font-display text-[30px] leading-none">{product.price}</span>
+              <span className="ml-1 text-[15px] text-muted">{product.per}</span>
+              <span className="mt-1.5 block text-[13px] text-muted">{product.trial}</span>
+            </p>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href={product.signupUrl}
+                {...trackClick("product_click", { product: product.id, action: "start_trial" })}
+                className="btn bg-navy text-white hover:bg-navy-deep hover:text-white"
+              >
+                Start free trial
+              </a>
+              <a
+                href={product.url}
+                {...trackClick("product_click", { product: product.id, action: "learn_more" })}
+                className="btn text-ink shadow-[inset_0_0_0_1px_#cfc8ba] hover:text-ink hover:shadow-[inset_0_0_0_1px_var(--color-ink)]"
+              >
+                Learn more
+                <span className="sr-only"> about {product.name}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
