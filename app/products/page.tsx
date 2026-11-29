@@ -7,18 +7,45 @@ import { ProductCatalog } from "@/components/products/ProductCatalog";
 import { BookCallButton } from "@/components/ui/BookCallButton";
 import { Container } from "@/components/ui/Container";
 import { revealItem } from "@/lib/reveal";
+import { site } from "@/lib/site";
 
 const description =
   "Ready-made software for growing businesses that you can start using today. Try ImtClinic for clinics free for 30 days; more products are in development.";
 
+const title = "Products — Imtiyaz Sayyid";
+
+/*
+ * Link previews (WhatsApp, LinkedIn, X). A page's openGraph and twitter
+ * objects replace the site-wide ones from app/layout.tsx rather than merging
+ * with them, so everything a preview needs is set here, including the image:
+ * ImtClinic's real home screen, as a 1200 × 630 JPEG (public/og-products.jpg).
+ */
+const previewImage = {
+  url: "/og-products.jpg",
+  width: 1200,
+  height: 630,
+  alt: "ImtClinic's home screen: today's appointments, the waiting queue and money collected",
+  type: "image/jpeg",
+};
+
 export const metadata: Metadata = {
-  title: "Products — Imtiyaz Sayyid",
+  title,
   description,
   alternates: { canonical: "/products" },
   openGraph: {
-    title: "Products — Imtiyaz Sayyid",
+    title,
     description,
     url: "/products",
+    siteName: site.name,
+    locale: "en_IN",
+    type: "website",
+    images: [previewImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [previewImage],
   },
 };
 
