@@ -1,39 +1,71 @@
 /**
- * Ready-made products, listed on /products. Add a new product by adding an
- * entry here; the page, its cards and the structured data read from this list.
+ * Ready-made products, listed on /products. Add a product by adding an entry
+ * here: the catalogue, its search and its category filters all read from this
+ * list. Categories are built from the entries, so a new category appears as
+ * soon as a product uses it.
+ *
+ * Screenshots load from the product's own site; add its host to
+ * images.remotePatterns in next.config.ts.
  */
 export type Product = {
   /** Used in Analytics (product_click) and as the React key. */
   id: string;
   name: string;
-  /** Who it's for, shown above the name. */
-  audience: string;
-  /** One sentence on what it does, in the owner's words. */
-  summary: string;
-  /** Three or four things it handles. */
-  highlights: string[];
-  /** Price and trial, as the product site states them. */
+  category: string;
+  /** One line under the name: what it is, for whom. */
+  tagline: string;
+  /** Short feature tags shown on the tile. */
+  features: string[];
+  /** Extra words people might search for (not shown). */
+  keywords: string[];
   price: string;
+  /** Shown after the price, e.g. "/ year". */
+  per: string;
   trial: string;
-  /** The product's own site. Clicking the card goes here. */
+  /** The product's own site ("Learn more"). */
   url: string;
+  /** Where "Start free trial" goes. */
+  signupUrl: string;
+  /** App icon (SVG on the product's site). */
+  icon: string;
+  screenshot: { src: string; alt: string; width: number; height: number };
 };
 
 export const products: Product[] = [
   {
     id: "imtclinic",
     name: "ImtClinic",
-    audience: "For clinics and doctors",
-    summary:
-      "Appointments, patients, prescriptions and bills in one place, for you and your front desk. Set up your clinic in about five minutes.",
-    highlights: [
-      "Walk-in tokens and booked appointments in one live queue",
-      "Prescriptions printed on your own letterhead",
-      "Bills in cash, UPI or card, and a daily summary",
-      "Works on any phone or computer, nothing to install",
+    category: "Healthcare",
+    tagline:
+      "Clinic management for doctors and their front desk. Appointments, patients, prescriptions and bills in one place.",
+    features: ["Appointments & walk-ins", "Prescriptions", "Billing & UPI", "Patient records"],
+    keywords: [
+      "clinic",
+      "doctor",
+      "hospital",
+      "medical",
+      "OPD",
+      "queue",
+      "token",
+      "appointment",
+      "prescription",
+      "letterhead",
+      "billing",
+      "invoice",
+      "patients",
+      "reception",
     ],
-    price: "₹10,000 a year",
-    trial: "30-day free trial, no card needed",
+    price: "₹10,000",
+    per: "/ year",
+    trial: "30-day free trial · no card needed",
     url: "https://imtclinic.imtiyazsayyid.in",
+    signupUrl: "https://imtclinic.imtiyazsayyid.in/app/signup",
+    icon: "https://imtclinic.imtiyazsayyid.in/icon.svg",
+    screenshot: {
+      src: "https://imtclinic.imtiyazsayyid.in/screens/today.webp",
+      alt: "ImtClinic's home screen: today's appointments, the waiting queue, money collected and follow-ups due",
+      width: 2880,
+      height: 1800,
+    },
   },
 ];

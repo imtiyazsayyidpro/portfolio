@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { PREFILL_IDEA_EVENT } from "@/components/products/ProductCatalog";
 import { trackEvent } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
@@ -16,6 +17,19 @@ export function IdeaBox() {
   const [idea, setIdea] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState(false);
+  const ideaRef = useRef<HTMLTextAreaElement>(null);
+
+  // "Suggest it" from an empty search fills the box with what was searched.
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const searched = (event as CustomEvent<string>).detail;
+      if (searched) setIdea(`I was looking for: ${searched}\n\n`);
+      setError(false);
+      window.setTimeout(() => ideaRef.current?.focus({ preventScroll: true }), 400);
+    };
+    window.addEventListener(PREFILL_IDEA_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_IDEA_EVENT, onPrefill);
+  }, []);
 
   const message = () =>
     [
@@ -59,6 +73,7 @@ export function IdeaBox() {
         A task you repeat every day, a tool you wish existed, anything that slows your team down.
       </p>
       <textarea
+        ref={ideaRef}
         id={ideaId}
         value={idea}
         onChange={(event) => {

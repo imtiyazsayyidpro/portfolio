@@ -3,14 +3,13 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { Nav } from "@/components/Nav";
 import { IdeaBox } from "@/components/products/IdeaBox";
-import { ProductCard } from "@/components/products/ProductCard";
+import { ProductCatalog } from "@/components/products/ProductCatalog";
 import { BookCallButton } from "@/components/ui/BookCallButton";
 import { Container } from "@/components/ui/Container";
-import { products } from "@/lib/products";
 import { revealItem } from "@/lib/reveal";
 
 const description =
-  "Ready-made products for growing businesses, built from real client work. Start with ImtClinic for clinics; more are in development.";
+  "Ready-made software for growing businesses that you can start using today. Try ImtClinic for clinics free for 30 days; more products are in development.";
 
 export const metadata: Metadata = {
   title: "Products — Imtiyaz Sayyid",
@@ -34,56 +33,30 @@ export default function ProductsPage() {
       </a>
       <Nav linkPrefix="/" current="/products" />
       <main id="main">
-        {/* Intro */}
+        {/* Catalogue */}
         <section aria-labelledby="products-title">
-          <Container className="pt-14 pb-12 md:pt-[88px] md:pb-16">
-            <Reveal className="grid items-end gap-x-[72px] gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-              <h1
-                {...revealItem()}
-                id="products-title"
-                className="font-display text-[clamp(44px,6vw,84px)] leading-[1] tracking-[-0.035em] text-balance"
-              >
-                Ready-made tools for the work you do every day.
-              </h1>
-              <p {...revealItem()} className="text-[18px] leading-[1.55] text-body md:text-[19px] lg:pb-2">
-                Some problems come up in business after business. We turn the
-                best of what we&apos;ve built for clients into products you can
-                start using today, without waiting for a custom project.
+          <Container className="pt-12 pb-20 md:pt-16 md:pb-[120px]">
+            <Reveal className="mb-10 grid items-end gap-x-[72px] gap-y-4 md:mb-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div>
+                <p {...revealItem()} className="text-[14px] font-semibold text-gold-text">
+                  Products
+                </p>
+                <h1
+                  {...revealItem()}
+                  id="products-title"
+                  className="mt-3 font-display text-[clamp(40px,5vw,68px)] leading-[1.02] tracking-[-0.03em] text-balance"
+                >
+                  Software you can start using today.
+                </h1>
+              </div>
+              <p {...revealItem()} className="text-[17px] leading-[1.55] text-body md:text-[18px] lg:pb-2">
+                Ready-made tools for growing businesses, built from the systems
+                we make for clients. Try them free and be up and running in
+                minutes, no custom project needed.
               </p>
             </Reveal>
-          </Container>
-        </section>
 
-        {/* Products */}
-        <section aria-label="Our products">
-          <Container className="pb-20 md:pb-[120px]">
-            <Reveal as="ul" className="grid gap-6">
-              {products.map((product) => (
-                <li key={product.id} {...revealItem()}>
-                  <ProductCard product={product} />
-                </li>
-              ))}
-              <li {...revealItem()}>
-                <div className="flex flex-col gap-4 rounded-card border border-dashed border-[#cfc8ba] px-6 py-8 md:flex-row md:items-center md:justify-between md:px-9">
-                  <div>
-                    <p className="text-[14px] font-semibold text-gold-text">In development</p>
-                    <h2 className="mt-2 font-display text-[28px] leading-[1.15] tracking-[-0.015em] md:text-[32px]">
-                      More products are on the way.
-                    </h2>
-                    <p className="mt-2 max-w-[560px] text-[16px] text-body">
-                      We&apos;re turning the systems businesses ask us for most
-                      into ready-made products. Stay tuned.
-                    </p>
-                  </div>
-                  <a
-                    href="#ideas"
-                    className="btn shrink-0 self-start text-ink shadow-[inset_0_0_0_1px_#cfc8ba] hover:shadow-[inset_0_0_0_1px_var(--color-ink)] md:self-center"
-                  >
-                    Suggest a product
-                  </a>
-                </div>
-              </li>
-            </Reveal>
+            <ProductCatalog />
           </Container>
         </section>
 
@@ -103,9 +76,7 @@ export default function ProductsPage() {
                   Tell us about the work that eats up your team&apos;s day. The
                   ideas we hear most often are the ones we turn into products.
                 </p>
-                <p>
-                  Need something made just for your business instead?
-                </p>
+                <p>Need something made just for your business instead?</p>
               </div>
               <div {...revealItem()} className="mt-6">
                 <BookCallButton location="products" variant="quiet" />
