@@ -64,7 +64,7 @@ export const products: Product[] = [
     signupUrl: "https://imtclinic.imtiyazsayyid.in/app/signup",
     icon: "https://imtclinic.imtiyazsayyid.in/icon.svg?v=20261129",
     screenshot: {
-      src: "https://imtclinic.imtiyazsayyid.in/screens/today.webp?v=20261129",
+      src: "https://imtclinic.imtiyazsayyid.in/screens/today.webp?v=20261129-2035",
       alt: "ImtClinic's home screen: today's appointments, the waiting queue, money collected and follow-ups due",
       width: 2880,
       height: 1800,
