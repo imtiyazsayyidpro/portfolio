@@ -10,7 +10,15 @@ export function Footer() {
           <span className="font-display text-[20px] text-ink">{site.name}</span>
           <span className="ml-3.5">Business automation and custom systems · {site.city}, India</span>
         </p>
-        <ul className="flex items-center gap-6">
+        <ul className="flex flex-wrap items-center gap-x-6">
+          <li>
+            <a
+              href="/products"
+              className="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-gold-text"
+            >
+              Products
+            </a>
+          </li>
           <li>
             <a
               href={site.linkedinUrl}

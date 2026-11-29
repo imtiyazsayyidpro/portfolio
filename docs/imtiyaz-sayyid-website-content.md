@@ -44,7 +44,7 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 ## 1. Navigation
 
 - **Left:** Imtiyaz Sayyid (Newsreader wordmark)
-- **Links:** Results · Services · About
+- **Links:** Results · Services · About · Products (the last goes to the separate `/products` page and is underlined in gold there)
 - **Button:** Book a call
 
 ---
@@ -167,7 +167,29 @@ On the navy (`night`) band.
 
 ---
 
-## 9. 404 page
+## 9. Products page (`/products`)
+
+A separate page, not part of the one-page home. Linked from the nav and the footer. Products are listed in `lib/products.ts`: add a new product there and it appears on the page.
+
+**Title:** Products — Imtiyaz Sayyid
+
+**Headline:** Ready-made tools for the work you do every day.
+**Text:** Some problems come up in business after business. We turn the best of what we've built for clients into products you can start using today, without waiting for a custom project.
+
+**Product card** (the whole card links to the product's own site):
+- **ImtClinic** · For clinics and doctors · https://imtclinic.imtiyazsayyid.in
+- Appointments, patients, prescriptions and bills in one place, for you and your front desk. Set up your clinic in about five minutes.
+- Walk-in tokens and booked appointments in one live queue · Prescriptions printed on your own letterhead · Bills in cash, UPI or card, and a daily summary · Works on any phone or computer, nothing to install
+- ₹10,000 a year · 30-day free trial, no card needed · "Visit ImtClinic"
+- Preview: a recreated "Today's queue" screen with sample patients (`components/products/ProductPreviews.tsx`, keyed by product id).
+
+**In development card:** "More products are on the way. We're turning the systems businesses ask us for most into ready-made products. Stay tuned." Button: Suggest a product (jumps to the idea box).
+
+**Idea box** (sand band): "What should we build next?" Tell us about the work that eats up your team's day; the ideas we hear most often are the ones we turn into products. A textarea ("What would make your work easier?") and an optional name and business field. "Send on WhatsApp" opens WhatsApp with the idea pre-filled; "Send by email" opens the visitor's email app. Nothing is stored on the site. Beside it: "Need something made just for your business instead?" with Book a call.
+
+---
+
+## 10. 404 page
 
 Same nav (its links lead back to the home page sections) and footer.
 
@@ -184,8 +206,10 @@ Loaded in production only, after the page is interactive. Measurement ID from `N
 
 | Event | When | Parameter |
 |-------|------|-----------|
-| `book_call_click` | Any "Book a call" button | `location`: nav, hero, contact, not_found |
+| `book_call_click` | Any "Book a call" button | `location`: nav, hero, contact, products, not_found |
 | `whatsapp_click` | WhatsApp button in Contact | |
 | `email_click` | Email link in Contact or the footer | |
 | `linkedin_click` | LinkedIn link in the footer | |
 | `see_work_click` | "See the results" in the hero | |
+| `product_click` | A product card on /products | `product`: e.g. imtclinic |
+| `product_idea_send` | Sending an idea from the idea box | `channel`: whatsapp, email |
