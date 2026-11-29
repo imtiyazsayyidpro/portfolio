@@ -5,7 +5,9 @@
  * soon as a product uses it.
  *
  * Screenshots load from the product's own site; add its host to
- * images.remotePatterns in next.config.ts.
+ * images.remotePatterns in next.config.ts. When a product's screenshot is
+ * updated at the same address, change its ?v= date so browsers and the
+ * image optimiser's cache fetch the new one.
  */
 export type Product = {
   /** Used in Analytics (product_click) and as the React key. */
@@ -26,7 +28,7 @@ export type Product = {
   url: string;
   /** Where "Start free trial" goes. */
   signupUrl: string;
-  /** App icon (SVG on the product's site). */
+  /** App icon (SVG on the product's site, served as-is). */
   icon: string;
   screenshot: { src: string; alt: string; width: number; height: number };
 };
@@ -60,9 +62,9 @@ export const products: Product[] = [
     trial: "30-day free trial · no card needed",
     url: "https://imtclinic.imtiyazsayyid.in",
     signupUrl: "https://imtclinic.imtiyazsayyid.in/app/signup",
-    icon: "https://imtclinic.imtiyazsayyid.in/icon.svg",
+    icon: "https://imtclinic.imtiyazsayyid.in/icon.svg?v=20261129",
     screenshot: {
-      src: "https://imtclinic.imtiyazsayyid.in/screens/today.webp",
+      src: "https://imtclinic.imtiyazsayyid.in/screens/today.webp?v=20261129",
       alt: "ImtClinic's home screen: today's appointments, the waiting queue, money collected and follow-ups due",
       width: 2880,
       height: 1800,

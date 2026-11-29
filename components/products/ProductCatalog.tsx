@@ -210,7 +210,7 @@ function ProductTile({ product }: { product: Product }) {
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <div className="flex items-center gap-3.5">
-          <Image src={product.icon} alt="" width={48} height={48} className="size-12 shrink-0" />
+          <Image src={product.icon} alt="" width={48} height={48} unoptimized className="size-12 shrink-0" />
           <div className="min-w-0">
             <h2 className="font-display text-[28px] leading-[1.05] tracking-[-0.015em]">
               <a href={product.url} className="text-ink no-underline hover:text-ink">

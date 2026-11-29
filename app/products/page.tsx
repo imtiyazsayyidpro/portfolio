@@ -19,9 +19,10 @@ const title = "Products — Imtiyaz Sayyid";
  * objects replace the site-wide ones from app/layout.tsx rather than merging
  * with them, so everything a preview needs is set here, including the image:
  * ImtClinic's real home screen, as a 1200 × 630 JPEG (public/og-products.jpg).
+ * Bump ?v= when the image changes, so link previews fetch the new one.
  */
 const previewImage = {
-  url: "/og-products.jpg",
+  url: "/og-products.jpg?v=2",
   width: 1200,
   height: 630,
   alt: "ImtClinic's home screen: today's appointments, the waiting queue and money collected",
