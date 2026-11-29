@@ -169,21 +169,29 @@ On the navy (`night`) band.
 
 ## 9. Products page (`/products`)
 
-A separate page, not part of the one-page home. Linked from the nav and the footer. Products are listed in `lib/products.ts`: add a new product there and it appears on the page.
+A separate page, not part of the one-page home, built to feel like a product catalogue. Linked from the nav and the footer. Products are listed in `lib/products.ts`: add an entry there and it appears in the grid, the search and the category filters (categories are built from the entries).
 
 **Title:** Products — Imtiyaz Sayyid
 
-**Headline:** Ready-made tools for the work you do every day.
-**Text:** Some problems come up in business after business. We turn the best of what we've built for clients into products you can start using today, without waiting for a custom project.
+**Header:** small label "Products"; headline "Software you can start using today."; text "Ready-made tools for growing businesses, built from the systems we make for clients. Try them free and be up and running in minutes, no custom project needed."
 
-**Product card** (the whole card links to the product's own site):
-- **ImtClinic** · For clinics and doctors · https://imtclinic.imtiyazsayyid.in
-- Appointments, patients, prescriptions and bills in one place, for you and your front desk. Set up your clinic in about five minutes.
-- Walk-in tokens and booked appointments in one live queue · Prescriptions printed on your own letterhead · Bills in cash, UPI or card, and a daily summary · Works on any phone or computer, nothing to install
-- ₹10,000 a year · 30-day free trial, no card needed · "Visit ImtClinic"
-- Preview: a recreated "Today's queue" screen with sample patients (`components/products/ProductPreviews.tsx`, keyed by product id).
+**Catalogue toolbar:**
+- Search box ("Search, e.g. clinic, billing, appointments"). Every word typed must match the product's name, category, tagline, features or hidden keywords.
+- Category chips with counts ("All 1", "Healthcare 1").
+- A live result count ("1 product").
 
-**In development card:** "More products are on the way. We're turning the systems businesses ask us for most into ready-made products. Stay tuned." Button: Suggest a product (jumps to the idea box).
+**Product tile:**
+- The product's real screenshot, loaded from its own site (allowed in `images.remotePatterns` in `next.config.ts`).
+- App icon, name, category and "Available now".
+- Tagline and feature tags.
+- Price ("₹10,000 / year") and trial line.
+- Two buttons: **Start free trial** (the product's sign-up page) and **Learn more** (the product's site).
+
+ImtClinic: Healthcare · https://imtclinic.imtiyazsayyid.in · sign-up at /app/signup · tagline "Clinic management for doctors and their front desk. Appointments, patients, prescriptions and bills in one place." · features Appointments & walk-ins, Prescriptions, Billing & UPI, Patient records · 30-day free trial, no card needed.
+
+**In development tile** (shown when not searching): "More products are on the way. We're turning the systems businesses ask us for most into ready-made products. Stay tuned, or tell us what you'd like to see next." Button: Suggest a product.
+
+**No results:** "Nothing for "…" yet. We might build it. Tell us what you need and how your team works today." Buttons: **Suggest it**, which scrolls to the idea box with "I was looking for: …" already typed, and **Show all products**.
 
 **Idea box** (sand band): "What should we build next?" Tell us about the work that eats up your team's day; the ideas we hear most often are the ones we turn into products. A textarea ("What would make your work easier?") and an optional name and business field. "Send on WhatsApp" opens WhatsApp with the idea pre-filled; "Send by email" opens the visitor's email app. Nothing is stored on the site. Beside it: "Need something made just for your business instead?" with Book a call.
 
@@ -211,5 +219,5 @@ Loaded in production only, after the page is interactive. Measurement ID from `N
 | `email_click` | Email link in Contact or the footer | |
 | `linkedin_click` | LinkedIn link in the footer | |
 | `see_work_click` | "See the results" in the hero | |
-| `product_click` | A product card on /products | `product`: e.g. imtclinic |
+| `product_click` | A product tile's screenshot, Start free trial or Learn more | `product`: e.g. imtclinic; `action`: screenshot, start_trial, learn_more |
 | `product_idea_send` | Sending an idea from the idea box | `channel`: whatsapp, email |
