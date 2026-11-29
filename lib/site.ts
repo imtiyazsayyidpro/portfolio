@@ -21,6 +21,8 @@ export const site = {
   // Opens a WhatsApp chat with a short pre-filled message.
   whatsappUrl: `https://wa.me/917977601610?text=${encodeURIComponent(whatsappMessage)}`,
   whatsappLabel: "+91 79776 01610",
+  // Number only, for building WhatsApp links with other messages.
+  whatsappNumber: "917977601610",
 
   linkedinUrl: "https://www.linkedin.com/in/imtiyazsayyid",
 
@@ -41,4 +43,5 @@ export const navLinks = [
   { href: "#work", label: "Results" },
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
+  { href: "/products", label: "Products" },
 ] as const;

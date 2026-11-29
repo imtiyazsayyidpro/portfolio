@@ -9,7 +9,9 @@ export type AnalyticsEvent =
   | "whatsapp_click"
   | "email_click"
   | "linkedin_click"
-  | "see_work_click";
+  | "see_work_click"
+  | "product_click"
+  | "product_idea_send";
 
 type Gtag = (command: "event", name: string, params?: Record<string, string>) => void;
 

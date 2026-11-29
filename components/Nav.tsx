@@ -21,10 +21,15 @@ const SCROLL_TOLERANCE = 6;
  */
 export function Nav({
   linkPrefix = "",
+  current,
 }: {
   /** "/" on pages other than home, so section links lead back to the home page. */
   linkPrefix?: string;
+  /** The page's own link (e.g. "/products"), marked as the current page. */
+  current?: string;
 }) {
+  // Section links (#work) get the prefix; page links (/products) don't.
+  const hrefFor = (href: string) => (href.startsWith("/") ? href : `${linkPrefix}${href}`);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -98,8 +103,9 @@ export function Nav({
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
-                href={`${linkPrefix}${link.href}`}
-                className="inline-flex min-h-11 items-center text-[15px] font-medium text-body no-underline transition-colors hover:text-ink"
+                href={hrefFor(link.href)}
+                aria-current={current === link.href ? "page" : undefined}
+                className="inline-flex min-h-11 items-center text-[15px] font-medium text-body no-underline transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
               >
                 {link.label}
               </a>
@@ -127,7 +133,8 @@ export function Nav({
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
-                href={`${linkPrefix}${link.href}`}
+                href={hrefFor(link.href)}
+                aria-current={current === link.href ? "page" : undefined}
                 onClick={close}
                 className="flex min-h-12 items-center rounded-xl px-2 font-display text-[22px] text-ink no-underline"
               >
