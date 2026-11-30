@@ -21,7 +21,6 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 |---------|-----|--------|
 | Hero | The promise, then the proof (before-and-after slider) | Paper |
 | Approach | The problem in the owner's words, and how we work | Paper |
-| Results | Four case studies, each with a result and a recreated screen | Sand |
 | How we help | The services, core one first | Paper |
 | About | The person behind the work | Paper |
 | Contact | The next step | Night (the one dark section) |
@@ -44,7 +43,7 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 ## 1. Navigation
 
 - **Left:** Imtiyaz Sayyid (Newsreader wordmark)
-- **Links:** Results · Services · About · Products (the last goes to the separate `/products` page and is underlined in gold there)
+- **Links:** Work · Services · About · Products. Work and Products are separate pages (`/work`, `/products`) and are underlined in gold while you're on them.
 - **Button:** Book a call
 
 ---
@@ -55,7 +54,7 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 
 **Text:** We automate the manual work that slows growing businesses down: chasing orders, following up on payments, copying data between sheets. All of it moves into one system, set up around how your team already works.
 
-**Buttons:** Book a call · See the results (scrolls to Results)
+**Buttons:** Book a call · See our work (goes to `/work`)
 
 **Visual: before-and-after slider.** The same five furniture orders twice. Drag to compare; it sweeps once when it first comes into view.
 
@@ -81,33 +80,27 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 
 ---
 
-## 4. Results
+## 4. Work (`/work` and `/work/<slug>`)
 
-**Heading:** Results
-**Text:** Four of the 10+ systems we've delivered for growing businesses. Client names stay private; the screens are recreations with sample data.
+The home page no longer has a case-study section. Work lives on its own pages, built from `lib/projects.ts`.
 
-Four case studies, alternating text and visual sides on desktop (text first on phones). Each has: business type, system name, a one-sentence result, a short story, and a recreated screen.
+**`/work`:** "What we've built, screen by screen." Real products, set up from scratch with dummy data so you can see exactly how they work. Where a client's system is private, we say what we built and leave the screens out.
+- One card per project: cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
+- A "More walkthroughs are on the way" card with Book a call.
 
-### Furniture manufacturer and retailer — Order tracking system
-- **Result:** Every order, from first enquiry to delivery, in one place.
-- **Story:** Leads, quotes and payments lived in Excel, and checking on an order meant calling the factory. Now sales, invoicing and production share one system, connected to the factory's own software, so anyone can see where an order stands without asking around.
-- **Screen:** one order (Ananya Rao, teak dining table, ₹84,000, ₹59,000 due on delivery) with its timeline: enquiry → quotation → advance received → cutting → polishing (now, synced from factory) → quality check → delivery.
-
-### Event ticketing company — Branded ticketing platform
-- **Result:** No seat sold twice, even under heavy load.
-- **Story:** Event organisers wanted ticketing under their own brand, from booking to the door. We set up an organiser dashboard, a mobile site where customers pick their own seats live, and a door-scanner app. A theatre in the Middle East now runs its box office and door entry on it.
-- **Screen:** "An Evening of Jazz" at the fake venue "Sample Theatre": a 6 × 12 seat map with sold seats, three picked seats in row C, "3 seats · Row C · ₹4,500" and "Continue to checkout".
-- Never mention the real ticketing platform's or the client's name, including in sample data.
-
-### Study-abroad company — Student CRM
-- **Result:** Replaced in three months, without losing a single record.
-- **Story:** After five years, their old system had become slow and frustrating. We replaced it and moved every record across safely. The team now manages leads, students, franchises and applications in one place, and partners get answers about their own numbers just by asking in plain English.
-- **Screen:** the question "How many applications did each country get this month?", the answer "128 applications this month. The UK and Canada lead.", bars for UK, Canada, Australia and Germany, and "Partners only see their own students."
-
-### Lending company — Loan processing system
-- **Result:** From months of paperwork to a few days. ₹5 Cr disbursed to 180 clients.
-- **Story:** KYC and loan approvals were done on paper, and a single loan could take months. In under 15 days we moved the whole process online: KYC, digital signatures and disbursement in one flow.
-- **Screen:** a loan (Priya Sharma, ₹3,50,000, 24 months, "Disbursed today") moving KYC → Documents → E-sign → Approved → Disbursed, with a signature and verified documents.
+**`/work/tktfox`:** the first walkthrough.
+- Intro: category, name, lead paragraph, three facts (client, what we built, highlight), cover screenshot.
+- Before / What we built / After, then "Three parts, one live system" (organiser dashboard, booking website, door scanner).
+- "The walkthrough": six steps with real screenshots of the live product, set up for a made-up venue, Olive Grove Theatre, with dummy data:
+  1. Set up in four steps (onboarding, logo colours, countries, checklist)
+  2. Draw the room (seat map editor, seat types, venues)
+  3. Create an event (wizard, image crop, pricing, showtimes, review)
+  4. Live everywhere at once (event overview, branded booking website, event page)
+  5. Sell at the counter and online (box office seats, payment, booking code; website seat map with those seats taken; checkout)
+  6. Run the show (bookings, booking detail, promo codes, roles, revenue)
+- Each screenshot sits in a light browser frame with a caption and opens full size on click. Screenshots live in `public/work/tktfox/`.
+- Closing navy band: "Want something like this for your business?" with Book a call.
+- Facts used: white-label platform with an organiser dashboard, a mobile booking site with live seat picking, and a door-scanner app; first client a theatre in the Middle East; no seat is ever sold twice. Do not name the theatre unless the client agrees.
 
 ---
 
@@ -214,10 +207,10 @@ Loaded in production only, after the page is interactive. Measurement ID from `N
 
 | Event | When | Parameter |
 |-------|------|-----------|
-| `book_call_click` | Any "Book a call" button | `location`: nav, hero, contact, products, not_found |
+| `book_call_click` | Any "Book a call" button | `location`: nav, hero, contact, products, work, not_found |
 | `whatsapp_click` | WhatsApp button in Contact | |
 | `email_click` | Email link in Contact or the footer | |
 | `linkedin_click` | LinkedIn link in the footer | |
-| `see_work_click` | "See the results" in the hero | |
+| `see_work_click` | "See our work" in the hero | |
 | `product_click` | A product tile's screenshot, Start free trial or Learn more | `product`: e.g. imtclinic; `action`: screenshot, start_trial, learn_more |
 | `product_idea_send` | Sending an idea from the idea box | `channel`: whatsapp, email |

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { trackClick } from "@/lib/analytics";
 import { site } from "@/lib/site";
@@ -12,12 +13,20 @@ export function Footer() {
         </p>
         <ul className="flex flex-wrap items-center gap-x-6">
           <li>
-            <a
+            <Link
+              href="/work"
+              className="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-gold-text"
+            >
+              Work
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/products"
               className="inline-flex min-h-11 items-center font-semibold text-ink no-underline hover:text-gold-text"
             >
               Products
-            </a>
+            </Link>
           </li>
           <li>
             <a

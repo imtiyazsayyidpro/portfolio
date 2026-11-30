@@ -28,8 +28,8 @@ export function Hero() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <BookCallButton location="hero" />
-              <ButtonLink href="#work" variant="quiet" {...trackClick("see_work_click")}>
-                See the results
+              <ButtonLink href="/work" variant="quiet" {...trackClick("see_work_click")}>
+                See our work
               </ButtonLink>
             </div>
           </div>
