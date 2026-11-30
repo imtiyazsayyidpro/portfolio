@@ -17,6 +17,8 @@ export type Shot = {
 };
 
 export type Chapter = {
+  /** Short name for the step's tab. */
+  label: string;
   title: string;
   intro: string;
   shots: Shot[];
@@ -36,7 +38,6 @@ export type Project = {
   /** Detail page only. */
   lead?: string;
   facts?: { label: string; value: string }[];
-  story?: { before: string; built: string; after: string };
   parts?: { title: string; body: string }[];
   demoUrl?: string;
   chapters?: Chapter[];
@@ -76,17 +77,9 @@ export const projects: Project[] = [
       "Event organisers wanted ticketing under their own name, from the first seat picked to the last guest through the door. tktfox gives each organiser a dashboard, a booking website in their brand and a door-scanner app, all working from the same live data.",
     facts: [
       { label: "Client", value: "Event organisers; first client a theatre in the Middle East" },
-      { label: "What we built", value: "Organiser dashboard, booking website, door-scanner app" },
-      { label: "Highlight", value: "No seat is ever sold twice, even under heavy load" },
+      { label: "Built", value: "Organiser dashboard, booking website, door-scanner app" },
+      { label: "Result", value: "The theatre runs its box office and door entry on it, and no seat is ever sold twice." },
     ],
-    story: {
-      before:
-        "Event organisers wanted ticketing under their own brand, covering everything from picking a seat to getting through the door.",
-      built:
-        "One white-label platform with three parts: an organiser dashboard, a mobile-friendly booking website where customers pick their own seats live, and a door-scanner app.",
-      after:
-        "A theatre in the Middle East now runs its box office and door entry on it. Seats are held while someone pays and released if they don't, so no seat is ever sold twice.",
-    },
     parts: [
       {
         title: "Organiser dashboard",
@@ -103,6 +96,7 @@ export const projects: Project[] = [
     ],
     chapters: [
       {
+        label: "Set up",
         title: "Set up in four steps",
         intro:
           "A new organiser names their brand, uploads a logo, picks where they sell and how people reach them. A live preview builds their dashboard as they type.",
@@ -114,6 +108,7 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "Seat maps",
         title: "Draw the room",
         intro:
           "Add the venue once, then draw its seat map like in a design tool. One drag lays out a block of rows; seat types like Premium are painted on.",
@@ -124,6 +119,7 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "Create an event",
         title: "Create an event",
         intro:
           "A six-step wizard covers what it is, artwork, showtimes and prices, details, partners and a final review. Reserved and open seating can sit side by side.",
@@ -136,6 +132,7 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "Go live",
         title: "Live everywhere at once",
         intro:
           "Publishing puts the event on sale in the dashboard and on the organiser's own website, in their brand, with no extra setup.",
@@ -146,6 +143,7 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "Sell tickets",
         title: "Sell at the counter and online",
         intro:
           "Box office staff and online buyers pick from the same live seat map. Seats are held while someone pays, so the same seat can never be sold twice.",
@@ -158,6 +156,7 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "Run the show",
         title: "Run the show",
         intro:
           "Every booking lands in one list, with promo codes, partners and team roles alongside.",
