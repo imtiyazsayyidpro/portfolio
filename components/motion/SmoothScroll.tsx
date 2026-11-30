@@ -9,7 +9,7 @@ import { usePrefersReducedMotion } from "@/lib/hooks/useMotion";
  * Smooth, eased scrolling for mouse wheels and trackpads (Lenis). The page
  * still scrolls natively underneath, so the sticky nav, scroll observers and
  * keyboard scrolling all work as normal; touch scrolling stays native.
- * In-page links (#work, the skip link…) glide to their section, land below
+ * In-page links (#services, the skip link…) glide to their section, land below
  * the sticky nav (Lenis respects scroll-padding-top) and move keyboard focus
  * there. Turned off entirely when the visitor prefers reduced motion.
  */

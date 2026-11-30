@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 type BookCallButtonProps = Omit<ComponentProps<typeof ButtonLink>, "href" | "children"> & {
   /** Where the button sits, sent with the book_call_click Analytics event. */
-  location: "nav" | "hero" | "contact" | "products" | "not_found";
+  location: "nav" | "hero" | "contact" | "products" | "work" | "not_found";
 };
 
 /** "Book a call": opens the booking page in a new tab. */

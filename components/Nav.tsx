@@ -28,7 +28,7 @@ export function Nav({
   /** The page's own link (e.g. "/products"), marked as the current page. */
   current?: string;
 }) {
-  // Section links (#work) get the prefix; page links (/products) don't.
+  // Section links (#services) get the prefix; page links (/work) don't.
   const hrefFor = (href: string) => (href.startsWith("/") ? href : `${linkPrefix}${href}`);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
