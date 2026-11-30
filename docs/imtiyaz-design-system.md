@@ -34,7 +34,7 @@ Tailwind's default palette is cleared (`--color-*: initial`), so only these toke
 | Token | Hex | Use |
 |-------|-----|-----|
 | `paper` | `#faf8f4` | Page background. Warm, not grey. |
-| `sand` | `#f2eee6` | Alternate bands: the idea box on Products and the story band on a Work walkthrough. |
+| `sand` | `#f2eee6` | Alternate bands: the work teaser on the home page, the idea box on Products and the step-by-step band on a Work walkthrough. |
 | `surface` | `#ffffff` | Cards and recreated app screens. |
 | `wash` | `#fbfaf7` | Header rows and toolbars inside app screens. |
 

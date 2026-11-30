@@ -82,23 +82,23 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 
 ## 4. Work (`/work` and `/work/<slug>`)
 
-The home page no longer has a case-study section. Work lives on its own pages, built from `lib/projects.ts`.
+Work lives on its own pages, built from `lib/projects.ts`. On the home page, between How we help and About, a short sand band points to it: "See what we've built.", one line about the tktfox walkthrough, the tktfox cover screen, and two links: "See the walkthrough" and "All work" (`see_work_click` with location `home_work` / `home_work_all`). It keeps `id="work"` so old `#work` links still land there.
 
 **`/work`:** "What we've built, screen by screen." Real products, set up from scratch with dummy data so you can see exactly how they work. Where a client's system is private, we say what we built and leave the screens out.
 - One card per project: cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
 - A "More walkthroughs are on the way" card with Book a call.
 
 **`/work/tktfox`:** the first walkthrough.
-- Intro: category, name, lead paragraph, three facts (client, what we built, highlight), cover screenshot.
-- Before / What we built / After, then "Three parts, one live system" (organiser dashboard, booking website, door scanner).
-- "The walkthrough": six steps with real screenshots of the live product, set up for a made-up venue, Olive Grove Theatre, with dummy data:
-  1. Set up in four steps (onboarding, logo colours, countries, checklist)
+- Intro: category, name, lead paragraph and three facts (client, built, result) on the left; the cover screenshot on the right.
+- "Three parts, one live system": organiser dashboard, booking website, door scanner, one line each.
+- "See it step by step" (sand band): six steps as tabs (Set up · Seat maps · Create an event · Go live · Sell tickets · Run the show). Each step shows its title, a short intro and a slider of its screenshots with a caption, "Screen n of n", dots and arrows. Swipe on phones. At the last screen of a step the arrow names the next step and moves on to it. Real screens of the live product, set up for a made-up venue, Olive Grove Theatre, with dummy data:
+  1. Set up in four steps (logo colours, countries, summary, checklist)
   2. Draw the room (seat map editor, seat types, venues)
   3. Create an event (wizard, image crop, pricing, showtimes, review)
   4. Live everywhere at once (event overview, branded booking website, event page)
   5. Sell at the counter and online (box office seats, payment, booking code; website seat map with those seats taken; checkout)
   6. Run the show (bookings, booking detail, promo codes, roles, revenue)
-- Each screenshot sits in a light browser frame with a caption and opens full size on click. Screenshots live in `public/work/tktfox/`.
+- Screenshots are captured at 1495px wide and shown at most 720px wide, so they stay sharp on retina screens. Clicking one opens it full size. They live in `public/work/tktfox/`.
 - Closing navy band: "Want something like this for your business?" with Book a call.
 - Facts used: white-label platform with an organiser dashboard, a mobile booking site with live seat picking, and a door-scanner app; first client a theatre in the Middle East; no seat is ever sold twice. Do not name the theatre unless the client agrees.
 
