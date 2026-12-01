@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 
 const title = "Work — Imtiyaz Sayyid";
 const description =
-  "Systems we've built for growing businesses, shown screen by screen with dummy data. Starting with tktfox, a white-label ticketing platform.";
+  "Systems we've built for growing businesses, shown screen by screen: Mynt ERP, an operations system for a furniture maker, and tktfox, a white-label ticketing platform.";
 
 export const metadata: Metadata = {
   title,
@@ -54,9 +54,10 @@ export default function WorkPage() {
                 </h1>
               </div>
               <p {...revealItem()} className="text-[17px] leading-[1.55] text-body md:text-[18px] lg:pb-2">
-                Real products, set up from scratch with dummy data so you can see
-                exactly how they work. Where a client&apos;s system is private, we
-                say what we built and leave the screens out.
+                Real systems, shown screen by screen so you can see exactly how
+                they work. Client data is blurred or replaced with dummy data, and
+                where a system is private, we say what we built and leave the
+                screens out.
               </p>
             </Reveal>
 

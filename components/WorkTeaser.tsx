@@ -6,7 +6,8 @@ import { trackClick } from "@/lib/analytics";
 import { projects } from "@/lib/projects";
 import { revealItem } from "@/lib/reveal";
 
-const featured = projects.find((project) => project.visibility === "public" && project.cover);
+// tktfox: its screens use dummy data throughout, so nothing is blurred.
+const featured = projects.find((project) => project.slug === "tktfox" && project.cover);
 
 /**
  * A pointer to /work from the middle of the home page: the featured
