@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 
 const title = "Work — Imtiyaz Sayyid";
 const description =
-  "Systems we've built for growing businesses, shown screen by screen: Mynt ERP, an operations system for a furniture maker, and tktfox, a white-label ticketing platform.";
+  "Systems and websites we've built for growing businesses, shown screen by screen: an ERP for a furniture maker, a CRM for a study-abroad franchise network, a ticketing platform, and more.";
 
 export const metadata: Metadata = {
   title,

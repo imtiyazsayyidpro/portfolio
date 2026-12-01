@@ -65,6 +65,22 @@ const dash = "tktfox dashboard";
 const site = "Olive Grove Theatre · booking website";
 const shot = shotsFor("tktfox", dash);
 const mynt = shotsFor("mynt", "Mynt ERP");
+const aliff = shotsFor("aliff", "Aliff CRM");
+const bedrock = shotsFor("01bedrock", "01bedrock.com");
+const cms = "01 Bedrock CMS";
+const BW = 1421;
+const BH = 772;
+const wadia = shotsFor("wadia", "wadiapropertyconsultancy.in");
+const WW = 1421;
+const WH = 772;
+const aarfa = shotsFor("aarfa", "aarfacouture.com");
+const AW = 1421;
+const AH = 772;
+const eyewrist = shotsFor("eyewrist", "eyewrist.in");
+const EW = 1421;
+const EH = 772;
+const aliffWeb = (file: string, alt: string, caption: string) =>
+  aliff(file, alt, caption, "aliff.in", 1444, 784);
 
 export const projects: Project[] = [
   {
@@ -164,6 +180,89 @@ export const projects: Project[] = [
           mynt("home-pipeline.jpg", "Lead pipeline funnel by stage", "How many enquiries sit at each stage of the sales process."),
           mynt("home-operations.jpg", "Factory pipeline, site visit outcomes and designer workload", "Factory work in progress, site visit outcomes and each designer's workload."),
           mynt("home-growth.jpg", "New customers by month and orders by customer type", "New customers by month, and orders split by home, business and builder."),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "aliff",
+    name: "Aliff CRM",
+    category: "CRM for a study-abroad franchise network",
+    client: "Built for Aliff Overseas, a study-abroad company with franchises across India",
+    summary:
+      "One system for a franchise network: leads and follow-ups, university search, applications from shortlist to visa, targets for every franchise, and commissions.",
+    tags: ["Lead pipeline", "Follow-ups", "University search", "Applications", "Franchise targets", "Analytics", "Mobile app"],
+    visibility: "public",
+    cover: aliff(
+      "crm-home-targets.jpg",
+      "Aliff CRM home screen with monthly targets for leads, counselling, applications and visas",
+      "The home screen: this month's leads, counselling, applications and visas against target.",
+    ),
+    dataNote:
+      "The CRM screens are recreated from the app's real interface with dummy data, as the client's live system isn't ours to show. The website screens are the live public site.",
+    lead:
+      "Aliff Overseas helps students study abroad through a growing franchise network. We built the CRM their counsellors, franchises, operations and accounts teams work in, from a student's first enquiry to their visa, along with a student app, a super admin and an AI connector.",
+    facts: [
+      { label: "Client", value: "Aliff Overseas, study abroad with franchises across India" },
+      { label: "Built", value: "CRM, student app, super admin and an AI (MCP) connector" },
+      { label: "Result", value: "Leads, students, applications and franchise targets run in one system across the network." },
+    ],
+    parts: [
+      {
+        title: "Leads and counselling",
+        body: "Every lead staged from untouched to counselled, with follow-ups that surface the moment they're due or overdue.",
+      },
+      {
+        title: "Universities and applications",
+        body: "Search universities and courses by country, budget and intake, shortlist, and track each application to visa.",
+      },
+      {
+        title: "Franchise network",
+        body: "Targets per franchise, a hierarchy from master to micro franchise, commissions, invoices and analytics.",
+      },
+    ],
+    chapters: [
+      {
+        label: "Targets",
+        title: "Every franchise against its target",
+        intro:
+          "Managers open the CRM to this month's numbers: leads, home counselling, applications and visas, each against its target and pace, plus a comparison across franchises.",
+        shots: [
+          aliff("crm-home-targets.jpg", "Targets dashboard with four metric cards and two trend charts", "Each metric shows progress, pace and last month. Charts compare the trend and the franchises."),
+          aliff("crm-analytics.jpg", "Analytics overview with KPI cards, lead funnel, admissions funnel and revenue split", "Leads, applications, offers, deposits, visas and revenue, with the funnels behind them."),
+        ],
+      },
+      {
+        label: "Leads",
+        title: "No lead slips through",
+        intro:
+          "Leads move through stages from untouched to counselled. Each counsellor sees today's follow-ups, what's overdue, and the students waiting on a deposit or an offer.",
+        shots: [
+          aliff("crm-home-follow-ups.jpg", "Follow-ups dashboard with today's leads, overdue follow-ups and post-counselling queues", "Today's new leads and follow-ups, what's overdue, and post-counselling queues."),
+          aliff("crm-leads.jpg", "Lead list with stage badges, source, next follow-up and day gap", "Every lead with its stage, source, next follow-up and how long since anyone spoke to them."),
+          aliff("crm-lead-details.jpg", "A lead's follow-up history as a timeline", "Each lead's full history: stage changes, remarks and the next follow-up."),
+        ],
+      },
+      {
+        label: "Applications",
+        title: "From shortlist to visa",
+        intro:
+          "Counsellors search universities and courses with the student, shortlist them, and track every application through offer, deposit and visa.",
+        shots: [
+          aliff("crm-university-search.jpg", "University search with filters and course cards showing rankings, fees and intakes", "Search by course, country, budget and intake. Cards show rankings, fees and intakes."),
+          aliff("crm-student-applications.jpg", "A student's applications with status and a progress tracker", "A student's applications in priority order, each with its status, and progress to visa."),
+        ],
+      },
+      {
+        label: "Website",
+        title: "Where students start",
+        intro:
+          "Students and franchise partners find Aliff on the public website, search universities and courses, and book counselling.",
+        shots: [
+          aliffWeb("web-home.jpg", "Aliff website home page with university and course search", "The home page, with university and course search front and centre."),
+          aliffWeb("web-university.jpg", "University page for the University of Galway", "University pages with courses, rankings and a counselling call to action."),
+          aliffWeb("web-country.jpg", "Study in Ireland country page", "Country guides with universities, fees and post-study work rules."),
+          aliffWeb("web-franchise.jpg", "Franchise partner page with a sign-up form", "A page for franchise partners to join the network."),
         ],
       },
     ],
@@ -278,6 +377,192 @@ export const projects: Project[] = [
           shot("promo.jpg", "Promo code detail with a shareable link", "Promo codes come with a link that applies the discount automatically."),
           shot("roles.jpg", "Roles page with box office, super admin and door staff", "Give staff only what they need: box office, door staff or full access."),
           shot("home-revenue.jpg", "Dashboard home with revenue and tickets sold this week", "The home screen keeps the week's revenue and ticket sales in view."),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "01bedrock",
+    name: "01 Bedrock",
+    category: "Consultancy website & CMS",
+    client: "A data, finance and automation consultancy",
+    summary:
+      "A website for a consultancy that turns fragmented data and manual processes into decisions, with a CMS where the team publishes insights, manages testimonials and reads enquiries.",
+    tags: ["Website", "CMS", "Insights", "Testimonials", "Enquiries inbox"],
+    visibility: "public",
+    cover: bedrock("site-home.jpg", "01 Bedrock home page with the headline Growth hides inefficiency. We find it.", "The home page.", undefined, BW, BH),
+    dataNote:
+      "Website screens are the live public site. CMS screens are from the client's live system, with enquiry details, testimonial content and dates blurred.",
+    lead:
+      "01 Bedrock helps businesses improve profitability by turning fragmented data and manual processes into decisions. We built their website and a CMS behind it, so the team can publish insights, show or hide testimonials and read contact form enquiries. Website changes appear within a few seconds.",
+    facts: [
+      { label: "Client", value: "A data, finance and automation consultancy" },
+      { label: "Built", value: "Website, plus a CMS for insights, testimonials and enquiries" },
+      { label: "Result", value: "The team updates the site themselves; changes appear within a few seconds" },
+    ],
+    parts: [
+      { title: "Website", body: "Home, about, services, work, insights and contact, written for business owners." },
+      { title: "Insights & testimonials", body: "Published from the CMS, shown or hidden with a switch, in the order the team sets." },
+      { title: "Enquiries", body: "Every contact form message is saved in the CMS as well as emailed to the inbox." },
+    ],
+    chapters: [
+      {
+        label: "Website",
+        title: "The public site",
+        intro: "The website explains what the consultancy does and leads visitors to bring them one problem.",
+        shots: [
+          bedrock("site-home.jpg", "Home page hero", "The home page.", undefined, BW, BH),
+          bedrock("site-services.jpg", "Services page header with six service areas", "Six service areas, each with its own section.", undefined, BW, BH),
+          bedrock("site-work.jpg", "Work page with labels for prior experience, engagements and prototypes", "Work, with every result labelled for what it is.", undefined, BW, BH),
+          bedrock("site-insights.jpg", "Insights page with article cards", "Insights, published from the CMS.", undefined, BW, BH),
+        ],
+      },
+      {
+        label: "CMS",
+        title: "The team runs it themselves",
+        intro: "A small, focused CMS: a dashboard, insights, testimonials and an enquiries inbox.",
+        shots: [
+          bedrock("cms-dashboard.jpg", "CMS dashboard with insight and testimonial counts", "The dashboard: what's live, what's hidden, and quick links to add more.", cms, BW, BH),
+          bedrock("cms-recent.jpg", "Latest enquiry and recently edited content, with details blurred", "The latest enquiry and everything recently edited, in one place.", cms, BW, BH),
+          bedrock("cms-insights.jpg", "Insights list with live switches", "Insights, each shown or hidden on the website with a switch.", cms, BW, BH),
+          bedrock("cms-testimonials.jpg", "Testimonials list with ordering and a page switch, quotes blurred", "Testimonials in website order, and a switch for the whole page.", cms, BW, BH),
+          bedrock("cms-enquiries.jpg", "Enquiries inbox with all and unread tabs, details blurred", "Every contact form enquiry, with an unread filter.", cms, BW, BH),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wadia",
+    name: "Wadia Property Consultancy",
+    category: "Property listings website",
+    client: "A MahaRERA-registered property consultancy in Mumbai",
+    summary:
+      "A property website where buyers and tenants browse verified listings by city and type, and owners can ask to list their property. Listings are run from a custom CMS.",
+    tags: ["Property listings", "City & type filters", "Sell / lease requests", "WhatsApp enquiries", "CMS"],
+    visibility: "public",
+    cover: wadia("home.jpg", "Wadia Property Consultancy home page with a house at dusk and the headline The right address changes everything", "The home page: browse properties or list your own.", undefined, WW, WH),
+    dataNote: "Screenshots of the live public website. We also built the CMS behind it, which isn't shown here.",
+    lead:
+      "Wadia Property Consultancy sells, leases and rents residential, commercial and land properties across Mumbai and beyond. We built their website so buyers and tenants can browse listings by city, type and size, and owners can send their property in for a sale or lease. Behind it is a CMS where the team manages listings, cities and localities, enquiries and sale requests.",
+    facts: [
+      { label: "Client", value: "A MahaRERA-registered property consultancy in Mumbai" },
+      { label: "Built", value: "Listings website, plus a CMS for listings, enquiries and sale requests" },
+      { label: "Result", value: "Listings across 15 locations, from Mumbai and Lonavala to Dubai, managed from their own admin" },
+    ],
+    parts: [
+      { title: "Browse by city", body: "Visitors pick a city first, then filter by buy or rent, residential, commercial or plot, and size." },
+      { title: "Sell with us", body: "Owners send their property details through a short form and see the steps from visit to closing." },
+      { title: "CMS", body: "The team adds and updates listings, manages cities and localities, and reads enquiries and sale requests." },
+    ],
+    chapters: [
+      {
+        label: "Find a property",
+        title: "From city to listing",
+        intro: "Buyers start with what they want, pick a city, and narrow down to the right listing.",
+        shots: [
+          wadia("home.jpg", "Home page hero", "The home page goes straight to residential, commercial, plots and rentals.", undefined, WW, WH),
+          wadia("categories.jpg", "Three category cards: residential, commercial and plot", "Every listing is visited and verified before it goes live.", undefined, WW, WH),
+          wadia("listings.jpg", "Listings page filtered to Mumbai residential properties", "Listings filtered by city, buy or rent, type and size.", undefined, WW, WH),
+          wadia("property.jpg", "A property detail page with type, size and an enquiry button", "Each property has its own page with the key facts and an enquiry button.", undefined, WW, WH),
+        ],
+      },
+      {
+        label: "List a property",
+        title: "Owners list with them",
+        intro: "Owners who want to sell or lease see how the process works and send their details in one form.",
+        shots: [
+          wadia("sell-process.jpg", "Six-step process for selling or leasing a property", "The process from first call to closing, step by step.", undefined, WW, WH),
+          wadia("sell-form.jpg", "Sell or lease form with name, mobile, property type and listing type", "A short form that lands in the CMS as a sale request.", undefined, WW, WH),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "aarfa",
+    name: "Aarfa Couture",
+    category: "Ethnic wear catalogue website",
+    client: "An Indian ethnic wear label",
+    summary:
+      "A catalogue website for sarees, suits, lehengas and more, where shoppers browse by category and order on WhatsApp. Products are managed from a custom CMS.",
+    tags: ["Product catalogue", "Categories & search", "WhatsApp ordering", "Size selection", "CMS"],
+    visibility: "public",
+    cover: aarfa("home.jpg", "Aarfa Couture home page with the headline Draped in heritage, tailored for today", "The home page, in the label's own maroon and gold.", undefined, AW, AH),
+    dataNote: "Screenshots of the live public website. We also built the CMS behind it, which isn't shown here.",
+    lead:
+      "Aarfa Couture sells handpicked Indian ethnic wear. We built a catalogue website where shoppers browse by category, search the collection, pick a size and order directly on WhatsApp. Behind it is a CMS where the team adds products and reads enquiries.",
+    facts: [
+      { label: "Client", value: "An Indian ethnic wear label" },
+      { label: "Built", value: "Catalogue website with WhatsApp ordering, plus a CMS for products and enquiries" },
+      { label: "Result", value: "453 pieces across five categories, each one ready to order in a message" },
+    ],
+    parts: [
+      { title: "Catalogue", body: "Sarees, sharara and plazo suits, anarkalis, coord sets and lehengas, with search and category filters." },
+      { title: "Order on WhatsApp", body: "Shoppers pick a size and send the order on WhatsApp. No cart or checkout to get through." },
+      { title: "CMS", body: "The team adds and edits products and reads enquiries from their own admin." },
+    ],
+    chapters: [
+      {
+        label: "Browse",
+        title: "A shop window for the collection",
+        intro: "The home page sets the tone and leads straight into the five categories and a featured edit.",
+        shots: [
+          aarfa("home.jpg", "Home page hero", "The home page, with the collection one click away.", undefined, AW, AH),
+          aarfa("categories.jpg", "Five category tiles from sarees to lehenga cholis", "Five categories, each with its own page.", undefined, AW, AH),
+          aarfa("featured.jpg", "Featured products with prices", "A featured edit, chosen by the team.", undefined, AW, AH),
+        ],
+      },
+      {
+        label: "Order",
+        title: "From collection to WhatsApp",
+        intro: "Shoppers filter or search the full collection, open a piece, pick a size and order in a message.",
+        shots: [
+          aarfa("collection.jpg", "Collection page with category filters and search", "The full collection with category filters and search.", undefined, AW, AH),
+          aarfa("product.jpg", "Product page with price, size selector and Order on WhatsApp button", "Each piece shows its details, price and sizes, with one button to order on WhatsApp.", undefined, AW, AH),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "eyewrist",
+    name: "EyeWrist",
+    category: "Watches & eyewear catalogue website",
+    client: "A watches and eyewear retailer",
+    summary:
+      "A catalogue website for watches and eyewear, where shoppers browse the collection and reserve a piece on WhatsApp. Products are managed from a custom CMS.",
+    tags: ["Product catalogue", "Categories & search", "WhatsApp ordering", "CMS"],
+    visibility: "public",
+    cover: eyewrist("home.jpg", "EyeWrist home page with the headline Time to see things differently", "The home page: dark, quiet and built around the product.", undefined, EW, EH),
+    dataNote: "Screenshots of the live public website. We also built the CMS behind it, which isn't shown here.",
+    lead:
+      "EyeWrist sells premium watches and eyewear. We built a catalogue website where shoppers browse by category, search the collection and reserve a piece directly over WhatsApp. Behind it is a CMS where the team adds products and reads enquiries.",
+    facts: [
+      { label: "Client", value: "A watches and eyewear retailer" },
+      { label: "Built", value: "Catalogue website with WhatsApp ordering, plus a CMS for products and enquiries" },
+      { label: "Result", value: "257 pieces online, each one reserved in a message, with no cart or checkout" },
+    ],
+    parts: [
+      { title: "Catalogue", body: "Watches and eyewear, with category filters, search and a featured edit on the home page." },
+      { title: "Order on WhatsApp", body: "Every product page leads to a WhatsApp message, so a sale starts as a conversation." },
+      { title: "CMS", body: "The team adds and edits products and reads enquiries from their own admin." },
+    ],
+    chapters: [
+      {
+        label: "Browse",
+        title: "Made to feel like a boutique",
+        intro: "The home page introduces the two categories and the featured pieces.",
+        shots: [
+          eyewrist("home.jpg", "Home page hero", "The home page.", undefined, EW, EH),
+          eyewrist("categories.jpg", "Two category tiles: eyewear and watches", "Two categories, eyewear and watches.", undefined, EW, EH),
+          eyewrist("featured.jpg", "Featured watches with prices", "Featured pieces with prices.", undefined, EW, EH),
+        ],
+      },
+      {
+        label: "Order",
+        title: "From collection to WhatsApp",
+        intro: "Shoppers filter or search the full collection and open a piece to see its details and price.",
+        shots: [
+          eyewrist("collection.jpg", "Collection page with category filters and search", "The full collection with filters and search.", undefined, EW, EH),
+          eyewrist("product.jpg", "Product page with photo, price and description", "Each piece has its own page with photos, price and details.", undefined, EW, EH),
         ],
       },
     ],
