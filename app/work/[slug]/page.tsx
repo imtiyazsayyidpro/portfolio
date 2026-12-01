@@ -200,8 +200,7 @@ async function Project({
                 See it step by step
               </h2>
               <p className="max-w-[440px] text-[15px] text-body md:pb-2">
-                Real screens from the live product, set up for a made-up venue.
-                All names and numbers are dummy data.
+                {project.dataNote}
               </p>
             </div>
             <div className="mt-8 md:mt-10">

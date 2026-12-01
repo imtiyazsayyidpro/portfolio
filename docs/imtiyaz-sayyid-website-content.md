@@ -85,8 +85,14 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 Work lives on its own pages, built from `lib/projects.ts`. On the home page, between How we help and About, a short sand band points to it: "See what we've built.", one line about the tktfox walkthrough, the tktfox cover screen, and two links: "See the walkthrough" and "All work" (`see_work_click` with location `home_work` / `home_work_all`). It keeps `id="work"` so old `#work` links still land there.
 
 **`/work`:** "What we've built, screen by screen." Real products, set up from scratch with dummy data so you can see exactly how they work. Where a client's system is private, we say what we built and leave the screens out.
-- One card per project: cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
+- One card per project (Mynt ERP, then tktfox): cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
 - A "More walkthroughs are on the way" card with Book a call.
+
+**`/work/mynt`:** Mynt ERP, built for a modular kitchen and furniture maker in Mumbai. These are screens from the client's live system, captured view-only (nothing was clicked that saves, sends or changes anything). Every customer name, phone, email, address, staff name, amount, date and note was blurred in the browser before capture, and the walkthrough says so.
+- Intro: lead, three facts (client, built, result), cover = the B2C enquiry-to-order process guide.
+- Three parts: Enquiry to order, Money in, Factory to completion.
+- Five steps: The process (B2C, B2B and builder flows, stage gates) · Enquiries (enquiries, customers, team roles) · One enquiry (details, site visit, designs, quotations, operations, activity log) · Payments (invoices, one invoice, transactions) · Dashboard (alerts, financials, pipeline, operations, growth).
+- Screens live in `public/work/mynt/`. The home-page teaser stays on tktfox, whose screens need no blurring.
 
 **`/work/tktfox`:** the first walkthrough.
 - Intro: category, name, lead paragraph and three facts (client, built, result) on the left; the cover screenshot on the right.

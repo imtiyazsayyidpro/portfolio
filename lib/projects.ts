@@ -4,7 +4,8 @@
  * a card that says what we built but has no screens.
  *
  * Screenshots live in public/work/<slug>/ and are real screens of the
- * product, set up with dummy data.
+ * product: set up with dummy data (tktfox), or a live client system with
+ * every client detail blurred before capture (Mynt).
  */
 export type Shot = {
   src: string;
@@ -40,24 +41,133 @@ export type Project = {
   facts?: { label: string; value: string }[];
   parts?: { title: string; body: string }[];
   demoUrl?: string;
+  /** One line above the walkthrough saying where the screens come from. */
+  dataNote?: string;
   chapters?: Chapter[];
 };
 
 const W = 1495;
 const H = 812;
+
+/** A screenshot helper for one project's folder and default browser-bar label. */
+const shotsFor =
+  (slug: string, defaultBar: string) =>
+  (file: string, alt: string, caption: string, bar = defaultBar, width = W, height = H): Shot => ({
+    src: `/work/${slug}/${file}`,
+    alt,
+    caption,
+    width,
+    height,
+    bar,
+  });
+
 const dash = "tktfox dashboard";
 const site = "Olive Grove Theatre · booking website";
-
-const shot = (file: string, alt: string, caption: string, bar = dash, width = W, height = H): Shot => ({
-  src: `/work/tktfox/${file}`,
-  alt,
-  caption,
-  width,
-  height,
-  bar,
-});
+const shot = shotsFor("tktfox", dash);
+const mynt = shotsFor("mynt", "Mynt ERP");
 
 export const projects: Project[] = [
+  {
+    slug: "mynt",
+    name: "Mynt ERP",
+    category: "Operations system for a furniture maker",
+    client: "Built for a modular kitchen and furniture maker in Mumbai",
+    summary:
+      "One system for the whole order journey: enquiries, site visits, designs, quotations, invoices and payments, factory work and dispatch, with each role seeing its own part.",
+    tags: ["Enquiries", "Site visits", "Quotations", "Invoices & payments", "Factory orders", "Role-based access", "Analytics"],
+    visibility: "public",
+    cover: mynt(
+      "guide-b2c.jpg",
+      "Mynt ERP's enquiry-to-order flow for home customers, in five phases with the roles responsible for each",
+      "The enquiry-to-order flow for home customers, phase by phase, with who owns each step.",
+    ),
+    dataNote:
+      "Real screens from the system the client uses every day. Customer names, contact details, amounts and dates are blurred to keep their data private.",
+    lead:
+      "Mynt ERP runs a modular kitchen and furniture maker's whole order journey in one place, from the first enquiry to the finished, paid-for job. Designers, accounts, operations managers, the factory team and carpenters each see and do their own part.",
+    facts: [
+      { label: "Client", value: "A modular kitchen and furniture maker in Mumbai" },
+      { label: "Built", value: "A custom ERP with role-based access and live analytics" },
+      { label: "Result", value: "Every enquiry is tracked in one place by the whole team, from designers to the factory floor." },
+    ],
+    parts: [
+      {
+        title: "Enquiry to order",
+        body: "Customers, follow-ups, site visits, designs and quotations, all on the enquiry they belong to.",
+      },
+      {
+        title: "Money in",
+        body: "Invoices, every payment by mode, and live balances. The first payment turns an enquiry into an order.",
+      },
+      {
+        title: "Factory to completion",
+        body: "Production designs, BOM, factory and purchase orders, dispatch and sign-off.",
+      },
+    ],
+    chapters: [
+      {
+        label: "The process",
+        title: "Built around how they work",
+        intro:
+          "Home customers, businesses and builders each follow a different path. We mapped all three, phase by phase, with the role that owns every step, and built the system to follow them.",
+        shots: [
+          mynt("guide-b2c.jpg", "The home-customer flow in five phases", "Home customers: sales and design, billing, site work, factory, completion. Each phase names the roles who own it."),
+          mynt("guide-b2c-gates.jpg", "Stage gates, role ownership and key rules for the home-customer flow", "Four stage gates every enquiry clears, who owns what, and the rules the system enforces."),
+          mynt("guide-b2b.jpg", "The business-customer flow in five phases", "Business customers are factory-led, and the bill of materials replaces the quotation."),
+          mynt("guide-builder.jpg", "The builder-project flow in five phases", "Builder projects are priced from their order items, with no quotation step."),
+        ],
+      },
+      {
+        label: "Enquiries",
+        title: "Every enquiry, customer and teammate",
+        intro:
+          "Enquiries carry their status, designer, customer type and planned shipment date. Customers carry their source and how hot the lead is. Each teammate signs in with their own role.",
+        shots: [
+          mynt("enquiries.jpg", "Enquiries list with status, customer type and planned shipment", "Every enquiry with its stage, from order initiated to completed."),
+          mynt("customers.jpg", "Customers list with type, source and lead priority", "Customers tagged by type, where they came from and lead priority."),
+          mynt("users.jpg", "Team list with roles such as designer, accounts and factory operations manager", "Each person gets a role: designer, accounts, operations, factory or carpenter."),
+        ],
+      },
+      {
+        label: "One enquiry",
+        title: "From site visit to finished job",
+        intro:
+          "Everything about an enquiry sits on one page, in tabs: details, site visits, designs, uploads, follow-ups, quotations and operations. Every change is logged.",
+        shots: [
+          mynt("enquiry-details.jpg", "An enquiry's details tab with status, designer and dates", "The enquiry at a glance: status, customer type, designer, dates and who completed it."),
+          mynt("enquiry-site-visit.jpg", "Site visits tab with one visit marked visited", "Site visits with date, time and outcome."),
+          mynt("enquiry-designs.jpg", "Designs tab with an uploaded design", "Designs uploaded and shared with the customer."),
+          mynt("enquiry-quotations.jpg", "Quotations tab with an accepted quotation", "Quotations sent and accepted, on the same enquiry."),
+          mynt("enquiry-operations.jpg", "Operation follow-ups tab with completed milestones", "Site and factory milestones tracked to done."),
+          mynt("enquiry-activity.jpg", "Activity log for an enquiry, from creation to accepted quotation", "The full history: who did what, and when, from the first entry onwards."),
+        ],
+      },
+      {
+        label: "Payments",
+        title: "Invoices and every payment",
+        intro:
+          "Accounts raises the invoice, records each payment as it comes in, and sees what's still due. Invoices go to the customer by email or are marked as shared by hand.",
+        shots: [
+          mynt("invoices.jpg", "Invoices list with amount, balance and sent status", "Every invoice with its amount, balance and whether it's been sent."),
+          mynt("invoice-detail.jpg", "One invoice with amount, paid and remaining", "Amount, paid and remaining on one invoice, with the PDF attached."),
+          mynt("transactions.jpg", "Transactions list with payment modes", "Each payment recorded against its invoice: bank transfer, UPI, cheque or cash."),
+        ],
+      },
+      {
+        label: "Dashboard",
+        title: "The whole business at a glance",
+        intro:
+          "The home screen answers the owner's questions: how many leads convert, what's stuck, what ships soon, what's unpaid, and where the work is.",
+        shots: [
+          mynt("home-overview.jpg", "Dashboard alerts for lead conversion, stuck orders and upcoming shipments", "Lead conversion, orders stuck for a week, and shipments due in 7, 14 and 30 days."),
+          mynt("home-financials.jpg", "Invoice status summary and revenue chart", "Unpaid, part-paid and paid invoices, revenue by month and payment modes."),
+          mynt("home-pipeline.jpg", "Lead pipeline funnel by stage", "How many enquiries sit at each stage of the sales process."),
+          mynt("home-operations.jpg", "Factory pipeline, site visit outcomes and designer workload", "Factory work in progress, site visit outcomes and each designer's workload."),
+          mynt("home-growth.jpg", "New customers by month and orders by customer type", "New customers by month, and orders split by home, business and builder."),
+        ],
+      },
+    ],
+  },
   {
     slug: "tktfox",
     name: "tktfox",
@@ -73,6 +183,8 @@ export const projects: Project[] = [
       "The organiser's own booking website, branded and filled in automatically from the dashboard.",
       site,
     ),
+    dataNote:
+      "Real screens from the live product, set up for a made-up venue. All names and numbers are dummy data.",
     lead:
       "Event organisers wanted ticketing under their own name, from the first seat picked to the last guest through the door. tktfox gives each organiser a dashboard, a booking website in their brand and a door-scanner app, all working from the same live data.",
     facts: [
