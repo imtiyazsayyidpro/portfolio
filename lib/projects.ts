@@ -79,6 +79,9 @@ const AH = 772;
 const eyewrist = shotsFor("eyewrist", "eyewrist.in");
 const EW = 1421;
 const EH = 772;
+const arc = shotsFor("arc", "arc-one.in");
+const ARW = 1460;
+const ARH = 793;
 const aliffWeb = (file: string, alt: string, caption: string) =>
   aliff(file, alt, caption, "aliff.in", 1444, 784);
 
@@ -563,6 +566,61 @@ export const projects: Project[] = [
         shots: [
           eyewrist("collection.jpg", "Collection page with category filters and search", "The full collection with filters and search.", undefined, EW, EH),
           eyewrist("product.jpg", "Product page with photo, price and description", "Each piece has its own page with photos, price and details.", undefined, EW, EH),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "arc",
+    name: "Arc I",
+    category: "Real estate project website",
+    client: "Built for Arc Habitat, a Mumbai developer, for its Arc I project in Malad",
+    summary:
+      "A one-page website for a residential project: the building, its location and amenities, floor plans and construction updates, with every enquiry captured.",
+    tags: ["Project website", "Enquiry capture", "Gated floor plans", "Brochure download", "Construction updates"],
+    visibility: "public",
+    cover: arc("home.jpg", "Arc I website home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
+    dataNote: "Screenshots of the live public website.",
+    lead:
+      "Arc I is a residential redevelopment in Malad, Mumbai. We built its website: one page that walks a buyer through the project, the neighbourhood, the amenities and the floor plans, and turns their interest into an enquiry the team can follow up.",
+    facts: [
+      { label: "Client", value: "Arc Habitat, a real estate developer in Mumbai" },
+      { label: "Built", value: "A project website with enquiry forms, gated floor plans and brochure downloads" },
+      { label: "Result", value: "Every enquiry, floor plan and brochure request reaches the sales team by email." },
+    ],
+    parts: [
+      {
+        title: "The project",
+        body: "The building, its history, the location with walking times to schools, hospitals and transport, and amenities.",
+      },
+      {
+        title: "Leads first",
+        body: "Floor plans and the brochure unlock after a short form, so every download is a lead. WhatsApp and an Enquire button are always in reach.",
+      },
+      {
+        title: "Progress",
+        body: "Construction updates, from demolition to excavation, so buyers can watch the project move.",
+      },
+    ],
+    chapters: [
+      {
+        label: "The project",
+        title: "Everything a buyer asks, on one page",
+        intro: "The page answers a buyer's questions in the order they ask them: what it is, where it is, and what comes with it.",
+        shots: [
+          arc("home.jpg", "Home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
+          arc("about.jpg", "About section with an interior and exterior render", "Why Arc I: community, convenience and a quiet lane in a busy market.", undefined, ARW, ARH),
+          arc("location.jpg", "Location section with walking times and a map", "Walking times to schools, hospitals, temples and transport, beside a live map.", undefined, ARW, ARH),
+          arc("amenities.jpg", "Amenities section with the gym and terrace garden", "Amenities, each with its own render.", undefined, ARW, ARH),
+        ],
+      },
+      {
+        label: "Enquiries",
+        title: "Interest becomes a lead",
+        intro: "Floor plans unlock after a short form, and construction updates give buyers a reason to come back.",
+        shots: [
+          arc("floor-plans.jpg", "Floor plans section behind a Fill Form to Download prompt", "Floor plans unlock after a short form, so every download is a lead.", undefined, ARW, ARH),
+          arc("updates.jpg", "Project updates from demolition to excavation, above a contact form", "Construction updates, then a contact form that emails the sales team.", undefined, ARW, ARH),
         ],
       },
     ],

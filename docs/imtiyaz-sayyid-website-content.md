@@ -85,7 +85,7 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 Work lives on its own pages, built from `lib/projects.ts`. On the home page, between How we help and About, a short sand band points to it: "See what we've built.", one line about the tktfox walkthrough, the tktfox cover screen, and two links: "See the walkthrough" and "All work" (`see_work_click` with location `home_work` / `home_work_all`). It keeps `id="work"` so old `#work` links still land there.
 
 **`/work`:** "What we've built, screen by screen." Real products, set up from scratch with dummy data so you can see exactly how they work. Where a client's system is private, we say what we built and leave the screens out.
-- One card per project (Mynt ERP, Aliff CRM, tktfox, 01 Bedrock, Wadia Property Consultancy, Aarfa Couture, EyeWrist): cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
+- One card per project (Mynt ERP, Aliff CRM, tktfox, 01 Bedrock, Wadia Property Consultancy, Aarfa Couture, EyeWrist, Arc I): cover screenshot, category, name, summary, who it was for (no private client names), feature tags, "See the full walkthrough". A project marked `visibility: "private"` gets a card with no screens and "Private client project. Ask us about it on a call."
 - A "More walkthroughs are on the way" card with Book a call.
 
 **`/work/mynt`:** Mynt ERP, built for a modular kitchen and furniture maker in Mumbai. These are screens from the client's live system, captured view-only (nothing was clicked that saves, sends or changes anything). Every customer name, phone, email, address, staff name, amount, date and note was blurred in the browser before capture, and the walkthrough says so.
@@ -98,11 +98,13 @@ Work lives on its own pages, built from `lib/projects.ts`. On the home page, bet
 
 **`/work/01bedrock`:** website plus CMS. CMS screens are from the client's live CMS, captured view-only with enquiry details, testimonial content and dates blurred.
 
+**`/work/arc`:** Arc I, a one-page project website for Arc Habitat (live site; enquiry forms email the team, floor plans and brochure unlock after the form). No CMS.
+
 **`/work/wadia`, `/work/aarfa`, `/work/eyewrist`:** website-only walkthroughs (live public sites). Each also had a CMS built, which is mentioned but not shown.
 
 **`/work/tktfox`:** the first walkthrough.
 - Intro: category, name, lead paragraph and three facts (client, built, result) on the left; the cover screenshot on the right.
-- "Three parts, one live system": organiser dashboard, booking website, door scanner, one line each.
+- "What we built": organiser dashboard, booking website, door scanner, one line each.
 - "See it step by step" (sand band): six steps as tabs (Set up · Seat maps · Create an event · Go live · Sell tickets · Run the show). Each step shows its title, a short intro and a slider of its screenshots with a caption, "Screen n of n", dots and arrows. Swipe on phones. At the last screen of a step the arrow names the next step and moves on to it. Real screens of the live product, set up for a made-up venue, Olive Grove Theatre, with dummy data:
   1. Set up in four steps (logo colours, countries, summary, checklist)
   2. Draw the room (seat map editor, seat types, venues)
