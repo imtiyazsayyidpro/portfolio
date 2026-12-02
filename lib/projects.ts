@@ -87,102 +87,51 @@ const aliffWeb = (file: string, alt: string, caption: string) =>
 
 export const projects: Project[] = [
   {
-    slug: "mynt",
-    name: "Mynt ERP",
-    category: "Operations system for a furniture maker",
-    client: "Built for a modular kitchen and furniture maker in Mumbai",
+    slug: "01bedrock",
+    name: "01 Bedrock",
+    category: "Consultancy website & CMS",
+    client: "A data, finance and automation consultancy",
     summary:
-      "One system for the whole order journey: enquiries, site visits, designs, quotations, invoices and payments, factory work and dispatch, with each role seeing its own part.",
-    tags: ["Enquiries", "Site visits", "Quotations", "Invoices & payments", "Factory orders", "Role-based access", "Analytics"],
+      "A website for a consultancy that turns fragmented data and manual processes into decisions, with a CMS where the team publishes insights, manages testimonials and reads enquiries.",
+    tags: ["Website", "CMS", "Insights", "Testimonials", "Enquiries inbox"],
     visibility: "public",
-    cover: mynt(
-      "guide-b2c.jpg",
-      "Mynt ERP's enquiry-to-order flow for home customers, in five phases with the roles responsible for each",
-      "The enquiry-to-order flow for home customers, phase by phase, with who owns each step.",
-    ),
+    cover: bedrock("site-home.jpg", "01 Bedrock home page with the headline Growth hides inefficiency. We find it.", "The home page.", undefined, BW, BH),
     dataNote:
-      "Real screens from the system the client uses every day. Customer names, contact details, amounts and dates are blurred to keep their data private.",
+      "Website screens are the live public site. CMS screens are from the client's live system, with enquiry details, testimonial content and dates blurred.",
     lead:
-      "Mynt ERP runs a modular kitchen and furniture maker's whole order journey in one place, from the first enquiry to the finished, paid-for job. Designers, accounts, operations managers, the factory team and carpenters each see and do their own part.",
+      "01 Bedrock helps businesses improve profitability by turning fragmented data and manual processes into decisions. We built their website and a CMS behind it, so the team can publish insights, show or hide testimonials and read contact form enquiries. Website changes appear within a few seconds.",
     facts: [
-      { label: "Client", value: "A modular kitchen and furniture maker in Mumbai" },
-      { label: "Built", value: "A custom ERP with role-based access and live analytics" },
-      { label: "Result", value: "Every enquiry is tracked in one place by the whole team, from designers to the factory floor." },
+      { label: "Client", value: "A data, finance and automation consultancy" },
+      { label: "Built", value: "Website, plus a CMS for insights, testimonials and enquiries" },
+      { label: "Result", value: "The team updates the site themselves; changes appear within a few seconds" },
     ],
     parts: [
-      {
-        title: "Enquiry to order",
-        body: "Customers, follow-ups, site visits, designs and quotations, all on the enquiry they belong to.",
-      },
-      {
-        title: "Money in",
-        body: "Invoices, every payment by mode, and live balances. The first payment turns an enquiry into an order.",
-      },
-      {
-        title: "Factory to completion",
-        body: "Production designs, BOM, factory and purchase orders, dispatch and sign-off.",
-      },
+      { title: "Website", body: "Home, about, services, work, insights and contact, written for business owners." },
+      { title: "Insights & testimonials", body: "Published from the CMS, shown or hidden with a switch, in the order the team sets." },
+      { title: "Enquiries", body: "Every contact form message is saved in the CMS as well as emailed to the inbox." },
     ],
     chapters: [
       {
-        label: "The process",
-        title: "Built around how they work",
-        intro:
-          "Home customers, businesses and builders each follow a different path. We mapped all three, phase by phase, with the role that owns every step, and built the system to follow them.",
+        label: "Website",
+        title: "The public site",
+        intro: "The website explains what the consultancy does and leads visitors to bring them one problem.",
         shots: [
-          mynt("guide-b2c.jpg", "The home-customer flow in five phases", "Home customers: sales and design, billing, site work, factory, completion. Each phase names the roles who own it."),
-          mynt("guide-b2c-gates.jpg", "Stage gates, role ownership and key rules for the home-customer flow", "Four stage gates every enquiry clears, who owns what, and the rules the system enforces."),
-          mynt("guide-b2b.jpg", "The business-customer flow in five phases", "Business customers are factory-led, and the bill of materials replaces the quotation."),
-          mynt("guide-builder.jpg", "The builder-project flow in five phases", "Builder projects are priced from their order items, with no quotation step."),
+          bedrock("site-home.jpg", "Home page hero", "The home page.", undefined, BW, BH),
+          bedrock("site-services.jpg", "Services page header with six service areas", "Six service areas, each with its own section.", undefined, BW, BH),
+          bedrock("site-work.jpg", "Work page with labels for prior experience, engagements and prototypes", "Work, with every result labelled for what it is.", undefined, BW, BH),
+          bedrock("site-insights.jpg", "Insights page with article cards", "Insights, published from the CMS.", undefined, BW, BH),
         ],
       },
       {
-        label: "Enquiries",
-        title: "Every enquiry, customer and teammate",
-        intro:
-          "Enquiries carry their status, designer, customer type and planned shipment date. Customers carry their source and how hot the lead is. Each teammate signs in with their own role.",
+        label: "CMS",
+        title: "The team runs it themselves",
+        intro: "A small, focused CMS: a dashboard, insights, testimonials and an enquiries inbox.",
         shots: [
-          mynt("enquiries.jpg", "Enquiries list with status, customer type and planned shipment", "Every enquiry with its stage, from order initiated to completed."),
-          mynt("customers.jpg", "Customers list with type, source and lead priority", "Customers tagged by type, where they came from and lead priority."),
-          mynt("users.jpg", "Team list with roles such as designer, accounts and factory operations manager", "Each person gets a role: designer, accounts, operations, factory or carpenter."),
-        ],
-      },
-      {
-        label: "One enquiry",
-        title: "From site visit to finished job",
-        intro:
-          "Everything about an enquiry sits on one page, in tabs: details, site visits, designs, uploads, follow-ups, quotations and operations. Every change is logged.",
-        shots: [
-          mynt("enquiry-details.jpg", "An enquiry's details tab with status, designer and dates", "The enquiry at a glance: status, customer type, designer, dates and who completed it."),
-          mynt("enquiry-site-visit.jpg", "Site visits tab with one visit marked visited", "Site visits with date, time and outcome."),
-          mynt("enquiry-designs.jpg", "Designs tab with an uploaded design", "Designs uploaded and shared with the customer."),
-          mynt("enquiry-quotations.jpg", "Quotations tab with an accepted quotation", "Quotations sent and accepted, on the same enquiry."),
-          mynt("enquiry-operations.jpg", "Operation follow-ups tab with completed milestones", "Site and factory milestones tracked to done."),
-          mynt("enquiry-activity.jpg", "Activity log for an enquiry, from creation to accepted quotation", "The full history: who did what, and when, from the first entry onwards."),
-        ],
-      },
-      {
-        label: "Payments",
-        title: "Invoices and every payment",
-        intro:
-          "Accounts raises the invoice, records each payment as it comes in, and sees what's still due. Invoices go to the customer by email or are marked as shared by hand.",
-        shots: [
-          mynt("invoices.jpg", "Invoices list with amount, balance and sent status", "Every invoice with its amount, balance and whether it's been sent."),
-          mynt("invoice-detail.jpg", "One invoice with amount, paid and remaining", "Amount, paid and remaining on one invoice, with the PDF attached."),
-          mynt("transactions.jpg", "Transactions list with payment modes", "Each payment recorded against its invoice: bank transfer, UPI, cheque or cash."),
-        ],
-      },
-      {
-        label: "Dashboard",
-        title: "The whole business at a glance",
-        intro:
-          "The home screen answers the owner's questions: how many leads convert, what's stuck, what ships soon, what's unpaid, and where the work is.",
-        shots: [
-          mynt("home-overview.jpg", "Dashboard alerts for lead conversion, stuck orders and upcoming shipments", "Lead conversion, orders stuck for a week, and shipments due in 7, 14 and 30 days."),
-          mynt("home-financials.jpg", "Invoice status summary and revenue chart", "Unpaid, part-paid and paid invoices, revenue by month and payment modes."),
-          mynt("home-pipeline.jpg", "Lead pipeline funnel by stage", "How many enquiries sit at each stage of the sales process."),
-          mynt("home-operations.jpg", "Factory pipeline, site visit outcomes and designer workload", "Factory work in progress, site visit outcomes and each designer's workload."),
-          mynt("home-growth.jpg", "New customers by month and orders by customer type", "New customers by month, and orders split by home, business and builder."),
+          bedrock("cms-dashboard.jpg", "CMS dashboard with insight and testimonial counts", "The dashboard: what's live, what's hidden, and quick links to add more.", cms, BW, BH),
+          bedrock("cms-recent.jpg", "Latest enquiry and recently edited content, with details blurred", "The latest enquiry and everything recently edited, in one place.", cms, BW, BH),
+          bedrock("cms-insights.jpg", "Insights list with live switches", "Insights, each shown or hidden on the website with a switch.", cms, BW, BH),
+          bedrock("cms-testimonials.jpg", "Testimonials list with ordering and a page switch, quotes blurred", "Testimonials in website order, and a switch for the whole page.", cms, BW, BH),
+          bedrock("cms-enquiries.jpg", "Enquiries inbox with all and unread tabs, details blurred", "Every contact form enquiry, with an unread filter.", cms, BW, BH),
         ],
       },
     ],
@@ -385,51 +334,157 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "01bedrock",
-    name: "01 Bedrock",
-    category: "Consultancy website & CMS",
-    client: "A data, finance and automation consultancy",
+    slug: "mynt",
+    name: "Mynt ERP",
+    category: "Operations system for a furniture maker",
+    client: "Built for a modular kitchen and furniture maker in Mumbai",
     summary:
-      "A website for a consultancy that turns fragmented data and manual processes into decisions, with a CMS where the team publishes insights, manages testimonials and reads enquiries.",
-    tags: ["Website", "CMS", "Insights", "Testimonials", "Enquiries inbox"],
+      "One system for the whole order journey: enquiries, site visits, designs, quotations, invoices and payments, factory work and dispatch, with each role seeing its own part.",
+    tags: ["Enquiries", "Site visits", "Quotations", "Invoices & payments", "Factory orders", "Role-based access", "Analytics"],
     visibility: "public",
-    cover: bedrock("site-home.jpg", "01 Bedrock home page with the headline Growth hides inefficiency. We find it.", "The home page.", undefined, BW, BH),
+    cover: mynt(
+      "guide-b2c.jpg",
+      "Mynt ERP's enquiry-to-order flow for home customers, in five phases with the roles responsible for each",
+      "The enquiry-to-order flow for home customers, phase by phase, with who owns each step.",
+    ),
     dataNote:
-      "Website screens are the live public site. CMS screens are from the client's live system, with enquiry details, testimonial content and dates blurred.",
+      "Real screens from the system the client uses every day. Customer names, contact details, amounts and dates are blurred to keep their data private.",
     lead:
-      "01 Bedrock helps businesses improve profitability by turning fragmented data and manual processes into decisions. We built their website and a CMS behind it, so the team can publish insights, show or hide testimonials and read contact form enquiries. Website changes appear within a few seconds.",
+      "Mynt ERP runs a modular kitchen and furniture maker's whole order journey in one place, from the first enquiry to the finished, paid-for job. Designers, accounts, operations managers, the factory team and carpenters each see and do their own part.",
     facts: [
-      { label: "Client", value: "A data, finance and automation consultancy" },
-      { label: "Built", value: "Website, plus a CMS for insights, testimonials and enquiries" },
-      { label: "Result", value: "The team updates the site themselves; changes appear within a few seconds" },
+      { label: "Client", value: "A modular kitchen and furniture maker in Mumbai" },
+      { label: "Built", value: "A custom ERP with role-based access and live analytics" },
+      { label: "Result", value: "Every enquiry is tracked in one place by the whole team, from designers to the factory floor." },
     ],
     parts: [
-      { title: "Website", body: "Home, about, services, work, insights and contact, written for business owners." },
-      { title: "Insights & testimonials", body: "Published from the CMS, shown or hidden with a switch, in the order the team sets." },
-      { title: "Enquiries", body: "Every contact form message is saved in the CMS as well as emailed to the inbox." },
+      {
+        title: "Enquiry to order",
+        body: "Customers, follow-ups, site visits, designs and quotations, all on the enquiry they belong to.",
+      },
+      {
+        title: "Money in",
+        body: "Invoices, every payment by mode, and live balances. The first payment turns an enquiry into an order.",
+      },
+      {
+        title: "Factory to completion",
+        body: "Production designs, BOM, factory and purchase orders, dispatch and sign-off.",
+      },
     ],
     chapters: [
       {
-        label: "Website",
-        title: "The public site",
-        intro: "The website explains what the consultancy does and leads visitors to bring them one problem.",
+        label: "The process",
+        title: "Built around how they work",
+        intro:
+          "Home customers, businesses and builders each follow a different path. We mapped all three, phase by phase, with the role that owns every step, and built the system to follow them.",
         shots: [
-          bedrock("site-home.jpg", "Home page hero", "The home page.", undefined, BW, BH),
-          bedrock("site-services.jpg", "Services page header with six service areas", "Six service areas, each with its own section.", undefined, BW, BH),
-          bedrock("site-work.jpg", "Work page with labels for prior experience, engagements and prototypes", "Work, with every result labelled for what it is.", undefined, BW, BH),
-          bedrock("site-insights.jpg", "Insights page with article cards", "Insights, published from the CMS.", undefined, BW, BH),
+          mynt("guide-b2c.jpg", "The home-customer flow in five phases", "Home customers: sales and design, billing, site work, factory, completion. Each phase names the roles who own it."),
+          mynt("guide-b2c-gates.jpg", "Stage gates, role ownership and key rules for the home-customer flow", "Four stage gates every enquiry clears, who owns what, and the rules the system enforces."),
+          mynt("guide-b2b.jpg", "The business-customer flow in five phases", "Business customers are factory-led, and the bill of materials replaces the quotation."),
+          mynt("guide-builder.jpg", "The builder-project flow in five phases", "Builder projects are priced from their order items, with no quotation step."),
         ],
       },
       {
-        label: "CMS",
-        title: "The team runs it themselves",
-        intro: "A small, focused CMS: a dashboard, insights, testimonials and an enquiries inbox.",
+        label: "Enquiries",
+        title: "Every enquiry, customer and teammate",
+        intro:
+          "Enquiries carry their status, designer, customer type and planned shipment date. Customers carry their source and how hot the lead is. Each teammate signs in with their own role.",
         shots: [
-          bedrock("cms-dashboard.jpg", "CMS dashboard with insight and testimonial counts", "The dashboard: what's live, what's hidden, and quick links to add more.", cms, BW, BH),
-          bedrock("cms-recent.jpg", "Latest enquiry and recently edited content, with details blurred", "The latest enquiry and everything recently edited, in one place.", cms, BW, BH),
-          bedrock("cms-insights.jpg", "Insights list with live switches", "Insights, each shown or hidden on the website with a switch.", cms, BW, BH),
-          bedrock("cms-testimonials.jpg", "Testimonials list with ordering and a page switch, quotes blurred", "Testimonials in website order, and a switch for the whole page.", cms, BW, BH),
-          bedrock("cms-enquiries.jpg", "Enquiries inbox with all and unread tabs, details blurred", "Every contact form enquiry, with an unread filter.", cms, BW, BH),
+          mynt("enquiries.jpg", "Enquiries list with status, customer type and planned shipment", "Every enquiry with its stage, from order initiated to completed."),
+          mynt("customers.jpg", "Customers list with type, source and lead priority", "Customers tagged by type, where they came from and lead priority."),
+          mynt("users.jpg", "Team list with roles such as designer, accounts and factory operations manager", "Each person gets a role: designer, accounts, operations, factory or carpenter."),
+        ],
+      },
+      {
+        label: "One enquiry",
+        title: "From site visit to finished job",
+        intro:
+          "Everything about an enquiry sits on one page, in tabs: details, site visits, designs, uploads, follow-ups, quotations and operations. Every change is logged.",
+        shots: [
+          mynt("enquiry-details.jpg", "An enquiry's details tab with status, designer and dates", "The enquiry at a glance: status, customer type, designer, dates and who completed it."),
+          mynt("enquiry-site-visit.jpg", "Site visits tab with one visit marked visited", "Site visits with date, time and outcome."),
+          mynt("enquiry-designs.jpg", "Designs tab with an uploaded design", "Designs uploaded and shared with the customer."),
+          mynt("enquiry-quotations.jpg", "Quotations tab with an accepted quotation", "Quotations sent and accepted, on the same enquiry."),
+          mynt("enquiry-operations.jpg", "Operation follow-ups tab with completed milestones", "Site and factory milestones tracked to done."),
+          mynt("enquiry-activity.jpg", "Activity log for an enquiry, from creation to accepted quotation", "The full history: who did what, and when, from the first entry onwards."),
+        ],
+      },
+      {
+        label: "Payments",
+        title: "Invoices and every payment",
+        intro:
+          "Accounts raises the invoice, records each payment as it comes in, and sees what's still due. Invoices go to the customer by email or are marked as shared by hand.",
+        shots: [
+          mynt("invoices.jpg", "Invoices list with amount, balance and sent status", "Every invoice with its amount, balance and whether it's been sent."),
+          mynt("invoice-detail.jpg", "One invoice with amount, paid and remaining", "Amount, paid and remaining on one invoice, with the PDF attached."),
+          mynt("transactions.jpg", "Transactions list with payment modes", "Each payment recorded against its invoice: bank transfer, UPI, cheque or cash."),
+        ],
+      },
+      {
+        label: "Dashboard",
+        title: "The whole business at a glance",
+        intro:
+          "The home screen answers the owner's questions: how many leads convert, what's stuck, what ships soon, what's unpaid, and where the work is.",
+        shots: [
+          mynt("home-overview.jpg", "Dashboard alerts for lead conversion, stuck orders and upcoming shipments", "Lead conversion, orders stuck for a week, and shipments due in 7, 14 and 30 days."),
+          mynt("home-financials.jpg", "Invoice status summary and revenue chart", "Unpaid, part-paid and paid invoices, revenue by month and payment modes."),
+          mynt("home-pipeline.jpg", "Lead pipeline funnel by stage", "How many enquiries sit at each stage of the sales process."),
+          mynt("home-operations.jpg", "Factory pipeline, site visit outcomes and designer workload", "Factory work in progress, site visit outcomes and each designer's workload."),
+          mynt("home-growth.jpg", "New customers by month and orders by customer type", "New customers by month, and orders split by home, business and builder."),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "arc",
+    name: "Arc I",
+    category: "Real estate project website",
+    client: "Built for Arc Habitat, a Mumbai developer, for its Arc I project in Malad",
+    summary:
+      "A one-page website for a residential project: the building, its location and amenities, floor plans and construction updates, with every enquiry captured.",
+    tags: ["Project website", "Enquiry capture", "Gated floor plans", "Brochure download", "Construction updates"],
+    visibility: "public",
+    cover: arc("home.jpg", "Arc I website home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
+    dataNote: "Screenshots of the live public website.",
+    lead:
+      "Arc I is a residential redevelopment in Malad, Mumbai. We built its website: one page that walks a buyer through the project, the neighbourhood, the amenities and the floor plans, and turns their interest into an enquiry the team can follow up.",
+    facts: [
+      { label: "Client", value: "Arc Habitat, a real estate developer in Mumbai" },
+      { label: "Built", value: "A project website with enquiry forms, gated floor plans and brochure downloads" },
+      { label: "Result", value: "Every enquiry, floor plan and brochure request reaches the sales team by email." },
+    ],
+    parts: [
+      {
+        title: "The project",
+        body: "The building, its history, the location with walking times to schools, hospitals and transport, and amenities.",
+      },
+      {
+        title: "Leads first",
+        body: "Floor plans and the brochure unlock after a short form, so every download is a lead. WhatsApp and an Enquire button are always in reach.",
+      },
+      {
+        title: "Progress",
+        body: "Construction updates, from demolition to excavation, so buyers can watch the project move.",
+      },
+    ],
+    chapters: [
+      {
+        label: "The project",
+        title: "Everything a buyer asks, on one page",
+        intro: "The page answers a buyer's questions in the order they ask them: what it is, where it is, and what comes with it.",
+        shots: [
+          arc("home.jpg", "Home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
+          arc("about.jpg", "About section with an interior and exterior render", "Why Arc I: community, convenience and a quiet lane in a busy market.", undefined, ARW, ARH),
+          arc("location.jpg", "Location section with walking times and a map", "Walking times to schools, hospitals, temples and transport, beside a live map.", undefined, ARW, ARH),
+          arc("amenities.jpg", "Amenities section with the gym and terrace garden", "Amenities, each with its own render.", undefined, ARW, ARH),
+        ],
+      },
+      {
+        label: "Enquiries",
+        title: "Interest becomes a lead",
+        intro: "Floor plans unlock after a short form, and construction updates give buyers a reason to come back.",
+        shots: [
+          arc("floor-plans.jpg", "Floor plans section behind a Fill Form to Download prompt", "Floor plans unlock after a short form, so every download is a lead.", undefined, ARW, ARH),
+          arc("updates.jpg", "Project updates from demolition to excavation, above a contact form", "Construction updates, then a contact form that emails the sales team.", undefined, ARW, ARH),
         ],
       },
     ],
@@ -566,61 +621,6 @@ export const projects: Project[] = [
         shots: [
           eyewrist("collection.jpg", "Collection page with category filters and search", "The full collection with filters and search.", undefined, EW, EH),
           eyewrist("product.jpg", "Product page with photo, price and description", "Each piece has its own page with photos, price and details.", undefined, EW, EH),
-        ],
-      },
-    ],
-  },
-  {
-    slug: "arc",
-    name: "Arc I",
-    category: "Real estate project website",
-    client: "Built for Arc Habitat, a Mumbai developer, for its Arc I project in Malad",
-    summary:
-      "A one-page website for a residential project: the building, its location and amenities, floor plans and construction updates, with every enquiry captured.",
-    tags: ["Project website", "Enquiry capture", "Gated floor plans", "Brochure download", "Construction updates"],
-    visibility: "public",
-    cover: arc("home.jpg", "Arc I website home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
-    dataNote: "Screenshots of the live public website.",
-    lead:
-      "Arc I is a residential redevelopment in Malad, Mumbai. We built its website: one page that walks a buyer through the project, the neighbourhood, the amenities and the floor plans, and turns their interest into an enquiry the team can follow up.",
-    facts: [
-      { label: "Client", value: "Arc Habitat, a real estate developer in Mumbai" },
-      { label: "Built", value: "A project website with enquiry forms, gated floor plans and brochure downloads" },
-      { label: "Result", value: "Every enquiry, floor plan and brochure request reaches the sales team by email." },
-    ],
-    parts: [
-      {
-        title: "The project",
-        body: "The building, its history, the location with walking times to schools, hospitals and transport, and amenities.",
-      },
-      {
-        title: "Leads first",
-        body: "Floor plans and the brochure unlock after a short form, so every download is a lead. WhatsApp and an Enquire button are always in reach.",
-      },
-      {
-        title: "Progress",
-        body: "Construction updates, from demolition to excavation, so buyers can watch the project move.",
-      },
-    ],
-    chapters: [
-      {
-        label: "The project",
-        title: "Everything a buyer asks, on one page",
-        intro: "The page answers a buyer's questions in the order they ask them: what it is, where it is, and what comes with it.",
-        shots: [
-          arc("home.jpg", "Home page with the building at dusk", "The home page opens on the building itself.", undefined, ARW, ARH),
-          arc("about.jpg", "About section with an interior and exterior render", "Why Arc I: community, convenience and a quiet lane in a busy market.", undefined, ARW, ARH),
-          arc("location.jpg", "Location section with walking times and a map", "Walking times to schools, hospitals, temples and transport, beside a live map.", undefined, ARW, ARH),
-          arc("amenities.jpg", "Amenities section with the gym and terrace garden", "Amenities, each with its own render.", undefined, ARW, ARH),
-        ],
-      },
-      {
-        label: "Enquiries",
-        title: "Interest becomes a lead",
-        intro: "Floor plans unlock after a short form, and construction updates give buyers a reason to come back.",
-        shots: [
-          arc("floor-plans.jpg", "Floor plans section behind a Fill Form to Download prompt", "Floor plans unlock after a short form, so every download is a lead.", undefined, ARW, ARH),
-          arc("updates.jpg", "Project updates from demolition to excavation, above a contact form", "Construction updates, then a contact form that emails the sales team.", undefined, ARW, ARH),
         ],
       },
     ],
