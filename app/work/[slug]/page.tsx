@@ -159,7 +159,7 @@ async function Project({
               id="parts-title"
               className="font-display text-[clamp(28px,3vw,38px)] leading-[1.1] tracking-[-0.02em]"
             >
-              Three parts, one live system
+              What we built
             </h2>
             <Reveal
               as="ul"
