@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { Chapter } from "@/lib/projects";
+import { SampleDataTag } from "@/components/work/SampleDataTag";
 
 /**
  * A project walkthrough as tabs and a slider, so the whole flow fits on one
@@ -180,6 +181,7 @@ export function Walkthrough({ chapters }: { chapters: Chapter[] }) {
                 <span className="size-2.5 rounded-pill bg-line-strong" />
               </span>
               <span className="ml-2 truncate text-[12px] text-muted">{shot.bar}</span>
+              {shot.sample && <SampleDataTag className="ml-auto" />}
             </div>
             <div
               key={`track-${step}`}

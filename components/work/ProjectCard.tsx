@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
+import { SampleDataTag } from "@/components/work/SampleDataTag";
 
 /**
  * A project on /work. Public projects link to their walkthrough; private
@@ -13,7 +14,8 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className="bg-sand px-5 pt-5 md:px-7 md:pt-7">
         {isPublic && project.cover ? (
-          <div className="overflow-hidden rounded-t-[12px] border border-b-0 border-line-strong">
+          <div className="relative overflow-hidden rounded-t-[12px] border border-b-0 border-line-strong">
+            {project.cover.sample && <SampleDataTag className="absolute top-3 right-3 z-10 shadow-sm" />}
             <Image
               src={project.cover.src}
               alt={project.cover.alt}

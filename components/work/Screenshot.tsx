@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Shot } from "@/lib/projects";
+import { SampleDataTag } from "@/components/work/SampleDataTag";
 
 /**
  * A real product screenshot in a light browser frame, with a caption.
@@ -29,6 +30,7 @@ export function Screenshot({
             <span className="size-2.5 rounded-pill bg-line-strong" />
           </span>
           <span className="ml-2 truncate text-[12px] text-muted">{shot.bar}</span>
+          {shot.sample && <SampleDataTag className="ml-auto" />}
         </span>
         <Image
           src={shot.src}
