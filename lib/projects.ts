@@ -15,6 +15,8 @@ export type Shot = {
   height: number;
   /** Shown in the fake browser bar above the screenshot. */
   bar: string;
+  /** A recreation filled with made-up data; labelled on screen. */
+  sample?: boolean;
 };
 
 export type Chapter = {
@@ -65,7 +67,12 @@ const dash = "tktfox dashboard";
 const site = "Olive Grove Theatre · booking website";
 const shot = shotsFor("tktfox", dash);
 const mynt = shotsFor("mynt", "Mynt ERP");
-const aliff = shotsFor("aliff", "Aliff CRM");
+const aliffShot = shotsFor("aliff", "Aliff CRM");
+/** Aliff CRM screens are recreations with sample data, so each is labelled. */
+const aliff = (file: string, alt: string, caption: string): Shot => ({
+  ...aliffShot(file, alt, caption),
+  sample: true,
+});
 const bedrock = shotsFor("01bedrock", "01bedrock.com");
 const cms = "01 Bedrock CMS";
 const BW = 1421;
@@ -83,7 +90,7 @@ const arc = shotsFor("arc", "arc-one.in");
 const ARW = 1460;
 const ARH = 793;
 const aliffWeb = (file: string, alt: string, caption: string) =>
-  aliff(file, alt, caption, "aliff.in", 1444, 784);
+  aliffShot(file, alt, caption, "aliff.in", 1444, 784);
 
 export const projects: Project[] = [
   {
@@ -151,7 +158,7 @@ export const projects: Project[] = [
       "The home screen: this month's leads, counselling, applications and visas against target.",
     ),
     dataNote:
-      "The CRM screens are recreated from the app's real interface with dummy data, as the client's live system isn't ours to show. The website screens are the live public site.",
+      "Sample data, not real: the CRM screens are recreated from the app's real interface and filled with made-up students, staff and numbers, as the client's live system isn't ours to show. The website screens are the live public site.",
     lead:
       "Aliff Overseas helps students study abroad through a growing franchise network. We built the CRM their counsellors, franchises, operations and accounts teams work in, from a student's first enquiry to their visa, along with a student app, a super admin and an AI connector.",
     facts: [
