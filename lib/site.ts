@@ -14,7 +14,7 @@ export const site = {
 
   telephone: "+91 79776 01610",
 
-  email: "imtiyazsayyid.pro@gmail.com",
+  email: "hello@imtiyazsayyid.in",
 
   // Opens a WhatsApp chat with a short pre-filled message.
   whatsappUrl: `https://wa.me/917977601610?text=${encodeURIComponent(whatsappMessage)}`,

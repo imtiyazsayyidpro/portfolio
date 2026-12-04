@@ -205,7 +205,7 @@ Requests go to `/api/enquiry` (`app/api/enquiry/route.ts`): saved to `data/leads
 2. We understand what's slowing you down.
 3. You get a clear plan and quote.
 
-**Email line:** Prefer email? imtiyazsayyid.pro@gmail.com
+**Email line:** Prefer email? hello@imtiyazsayyid.in
 
 ---
 
