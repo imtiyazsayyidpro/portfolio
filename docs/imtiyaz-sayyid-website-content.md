@@ -191,7 +191,7 @@ No buttons on the left: the booking form sits on the right. WhatsApp (pre-filled
 
 **Booking form ("Book your free call", `components/QuickEnquiry.tsx`, `#enquiry`):** the only way to book the free call (the Google Calendar link is gone, so every booking is on-site and trackable). Every "Book a free call" / "Book a call" button links here. Three steps, one per screen:
 1. What should the call be about? Leads and follow-ups · Payments and invoices · Orders and day-to-day work · Seeing my numbers · Bookings and enquiries · Something else (tap moves on)
-2. How big is your team? Just me · 2 to 10 people · 11 to 50 people · More than 50 (tap moves on)
+2. How big is your team? Just me · 2 to 10 people · 11 to 50 people · 51 to 200 people · 201 to 1,000 people · More than 1,000 (tap moves on; the upper sizes reassure larger companies)
 3. Where should we call you? Your name · Phone number (+91) · Best time to call (optional: Morning, Afternoon, Evening) · "Request my free call"
 Then: "Thanks, {first name}. It's noted. Imtiyaz will call you on +91 … to talk it through." and "Want to reach us faster? Message on WhatsApp".
 Header: "Book your free call" and "Takes 20 seconds". Copy rule: never write "no pressure".
@@ -257,9 +257,9 @@ Same nav (its links lead back to the home page sections) and footer.
 
 ---
 
-## Analytics (Google Analytics 4)
+## Analytics (Google Analytics 4 and Mixpanel)
 
-Loaded in production only, after the page is interactive. Measurement ID from `NEXT_PUBLIC_GA_ID`. Custom events:
+Both load in production only. GA4: Measurement ID from `NEXT_PUBLIC_GA_ID` (G-VJVTTV1QX6), loaded after the page is interactive. Mixpanel: project token from `NEXT_PUBLIC_MIXPANEL_TOKEN` (project "Imtiyaz Sayyid", US data residency), loaded by `components/analytics/Mixpanel.tsx` with automatic page views (including client-side navigation); autocapture and session replay are off. `trackEvent()` in `lib/analytics.ts` sends every custom event to both. `generate_lead` (a booking request) should be marked as a key event in GA4 once it has been received. Custom events:
 
 | Event | When | Parameter |
 |-------|------|-----------|

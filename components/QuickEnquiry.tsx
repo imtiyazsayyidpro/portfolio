@@ -12,7 +12,7 @@ const PROBLEMS = [
   "Bookings and enquiries",
   "Something else",
 ];
-const TEAM = ["Just me", "2 to 10 people", "11 to 50 people", "More than 50"];
+const TEAM = ["Just me", "2 to 10 people", "11 to 50 people", "51 to 200 people", "201 to 1,000 people", "More than 1,000"];
 const TIMES = ["Morning", "Afternoon", "Evening"];
 
 type Step = 0 | 1 | 2 | 3;
