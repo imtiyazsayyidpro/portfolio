@@ -1,25 +1,23 @@
 import type { ComponentProps } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { trackClick } from "@/lib/analytics";
-import { site } from "@/lib/site";
 
 type BookCallButtonProps = Omit<ComponentProps<typeof ButtonLink>, "href" | "children"> & {
   /** Where the button sits, sent with the book_call_click Analytics event. */
   location: "nav" | "hero" | "contact" | "products" | "work" | "not_found";
+  /** "Book a free call" by default; the nav uses the shorter "Book a call". */
+  label?: string;
 };
 
-/** "Book a call": opens the booking page in a new tab. */
-export function BookCallButton({ location, ...props }: BookCallButtonProps) {
+/** "Book a free call": goes to the "Book your free call" form on the home page. */
+export function BookCallButton({ location, label = "Book a free call", ...props }: BookCallButtonProps) {
   return (
     <ButtonLink
-      href={site.bookingUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href="/#enquiry"
       {...trackClick("book_call_click", { location })}
       {...props}
     >
-      Book a call
-      <span className="sr-only"> (opens in a new tab)</span>
+      {label}
     </ButtonLink>
   );
 }

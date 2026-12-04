@@ -1,7 +1,7 @@
 /** Contact details and links used across the page. */
 
 const whatsappMessage =
-  "Hi Imtiyaz, I came across your website and would like to talk about automating parts of my business.";
+  "Hi Imtiyaz, I came across your website. Here's what's slowing my business down: ";
 
 export const site = {
   name: "Imtiyaz Sayyid",
@@ -13,8 +13,6 @@ export const site = {
     "We automate the manual work in growing businesses: orders, follow-ups, payments and paperwork, in one system built around how your team works.",
 
   telephone: "+91 79776 01610",
-
-  bookingUrl: "https://calendar.app.google/ChmHswgJ4p6WLB5s6",
 
   email: "imtiyazsayyid.pro@gmail.com",
 
