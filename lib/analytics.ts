@@ -16,12 +16,14 @@ export type AnalyticsEvent =
   | "enquiry_click";
 
 type Gtag = (command: "event", name: string, params?: Record<string, string>) => void;
+type MixpanelLike = { track: (name: string, params?: Record<string, string>) => void };
 
+/** Sends an event to Google Analytics and Mixpanel, whichever are loaded. */
 export function trackEvent(name: AnalyticsEvent, params?: Record<string, string>) {
   if (typeof window === "undefined") return;
-  const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  if (typeof gtag !== "function") return;
-  gtag("event", name, params);
+  const { gtag, mixpanel } = window as unknown as { gtag?: Gtag; mixpanel?: MixpanelLike };
+  if (typeof gtag === "function") gtag("event", name, params);
+  if (mixpanel && typeof mixpanel.track === "function") mixpanel.track(name, params);
 }
 
 /**

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Figtree, Newsreader } from "next/font/google";
 import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
+import { Mixpanel } from "@/components/analytics/Mixpanel";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/lib/site";
 import { structuredDataJson } from "@/lib/structuredData";
@@ -25,6 +26,7 @@ const newsreader = Newsreader({
 });
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
+const mixpanelToken = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 
 // Icons, the manifest and the link-preview image come from file conventions
@@ -82,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <SmoothScroll />
         <AnalyticsEvents />
+        {process.env.NODE_ENV === "production" && mixpanelToken && <Mixpanel token={mixpanelToken} />}
         {children}
       </body>
       {/* Google Analytics 4: production builds only, loaded after the page
