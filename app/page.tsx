@@ -1,9 +1,11 @@
 import { About } from "@/components/About";
 import { Approach } from "@/components/Approach";
 import { Contact } from "@/components/Contact";
+import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
+import { Problems } from "@/components/Problems";
 import { Services } from "@/components/Services";
 import { WorkTeaser } from "@/components/WorkTeaser";
 
@@ -19,10 +21,12 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
+        <Problems />
+        <WorkTeaser />
         <Approach />
         <Services />
-        <WorkTeaser />
         <About />
+        <Faq />
         <Contact />
       </main>
       <Footer />

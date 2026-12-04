@@ -12,7 +12,7 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 - Plain, simple language. The audience is non-technical business owners who want manual work taken off their plate. Sell outcomes (less chasing, fewer mistakes, knowing where things stand, time back), not technology. Avoid developer words like "code", "build", "ship", "platform", "stack" where an everyday word works. Sentence case everywhere.
 - No client names anywhere. Each case study is described by business type only.
 - Visuals are recreated screens built in code (HTML/CSS/SVG) with sample data and no client branding, and the page says so.
-- Every "Book a call" button links to https://calendar.app.google/ChmHswgJ4p6WLB5s6 and opens in a new tab.
+- Every "Book a call" / "Book a free call" button goes to the booking form at `/#enquiry` (no external calendar).
 - Responsive from 375px phones to 1440px desktops, with no horizontal scrolling. Tap targets at least 44px. Visible keyboard focus. Respect reduced motion.
 
 ### Page story
@@ -50,11 +50,15 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 
 ## 2. Hero
 
-**Headline:** Run your business, not your spreadsheets.
+Positioning (December 2026): problem first. We don't have client metrics, so the site leads with the visitor's problem and a free first call, not with what we build.
 
-**Text:** We automate the manual work that slows growing businesses down: chasing orders, following up on payments, copying data between sheets. All of it moves into one system, set up around how your team already works.
+**Headline:** Tell us what's slowing your business down.
 
-**Buttons:** Book a call · See our work (goes to `/work`)
+**Text:** We find where time, leads and payments are slipping, then fix it with the right tech: a system built around how your team works, an automation, or a better way to use the tools you already have.
+
+**Buttons:** Book a free call (goes to the "Book your free call" form, `/#enquiry`) · See our work
+
+**Under the buttons:** The first call is free. You speak with Imtiyaz directly.
 
 **Visual: before-and-after slider.** The same five furniture orders twice. Drag to compare; it sweeps once when it first comes into view.
 
@@ -66,17 +70,38 @@ Content for the one-page consultancy site at **imtiyazsayyid.in**, matching the 
 
 ---
 
-## 3. Approach
+## 3. Sound familiar? (`components/Problems.tsx`)
 
-**Statement:** Leads in Excel. Customers in WhatsApp. Orders in someone's head.
-(The last sentence is set in a lighter colour.)
+Page order (December 2026): Hero → Sound familiar? → Work teaser (proof) → How we work → What we build → About → FAQ → Contact. Problem, then proof, then process, then a short summary of services, then doubts answered just before the call to action.
 
-**Text:** It works, until you grow. Then orders slip, payments get missed and your best people spend their day copying data from one place to another. We bring it all into one system that does the repetitive work for you, so you always know where things stand.
+**Heading:** Sound familiar?
+**Text:** The problems people bring to a first call, and how we fix them.
 
-**Three points:**
-1. **We start with your business.** We spend time with you and your team to see how work really gets done, workarounds and all, so the system fits the way you already run things.
-2. **Results in weeks, not months.** You see it working on your own data within weeks, with progress every week until your team is using it day to day.
-3. **We stay with you.** We train your team, fix issues quickly and keep improving things as your business grows.
+Six cards, 3 across. Each: a wordless sketch on sand (shapes only, navy with one gold accent, nothing to read), the problem in one line (serif), the fix in a few words, and a link to a walkthrough.
+1. Leads go cold before anyone calls back. / Every lead gets an owner and a reminder. → Aliff CRM
+2. Payments get chased on WhatsApp. / See every payment due, in one place. → Mynt ERP
+3. Orders live in Excel and someone's head. / Every order on one screen, start to finish. → Mynt ERP
+4. Your numbers take three calls to find. / One live view of the numbers you run on. → Aliff CRM
+5. The same details get typed again and again. / Enter it once, use it everywhere. → Mynt ERP
+6. Customers call just to book. / Let them see what's free and book themselves. → tktfox
+
+(We don't claim website results: building a site doesn't guarantee traffic.)
+
+**One cited line underneath (industry context, never our results):** People at businesses of up to 250 staff spend about 17 hours a week on tasks that could be automated. Source: Zapier survey (zapier.com/blog/most-dreaded-tasks).
+
+## 3b. How we work (`components/Approach.tsx`)
+
+**Statement:** Problem first. Tech second. ("Tech second." in the lighter colour)
+
+**Text:** Most software companies start with what they build. We start with what's going wrong in your business, and only then decide what to build, if anything.
+
+**Four steps:**
+1. **A free call about your problem.** You tell us what's slowing you down. We ask questions instead of pitching services.
+2. **We see how the work really happens.** Who does what, where things get stuck, and what your team keeps doing by hand, before we suggest anything.
+3. **We fix it with the right tech.** A system built around your team, an automation, or a better use of tools you already have. You see it working on your own data within weeks.
+4. **We stay with you.** We train your team, fix issues quickly and keep improving things as your business grows.
+
+**Only promise made:** the first call is free. No fixed-price, ownership or check-in promises (not committed to).
 
 ---
 
@@ -118,19 +143,12 @@ Work lives on its own pages, built from `lib/projects.ts`. On the home page, bet
 
 ---
 
-## 5. How we help
+## 5. What we build
 
-**Heading:** How we help
-**Text:** Most clients start with one system that runs their day-to-day operations. Everything else helps it do more.
+**Heading:** What we build
+**Text:** Most clients start with one system that runs their day-to-day work.
 
-The list (copy lives in `lib/services.ts`, shared with the structured data):
-
-1. **Custom business systems** (marked "Where most clients start"): One place for your leads, orders, payments and production, set up around how your team already works. Your own CRM or ERP, without the parts you don't need.
-2. **Websites:** A clear, fast website that explains what you do and brings in enquiries.
-3. **E-commerce stores:** An online store that takes orders and payments, and is easy for your team to run day to day.
-4. **Automation and AI:** Hand the repetitive work to the system: documents that create themselves, updates that reach the right people, and AI that answers questions about your business in plain English.
-5. **Connecting your tools:** Your payment gateway, WhatsApp, accounting and existing software, working together instead of being copied between by hand.
-6. **Ongoing support:** We keep everything running, fix issues quickly and keep improving it as your business grows.
+Six items, 3 across, one line each (the `short` field in `lib/services.ts`; the longer `description` is used in the structured data). Custom business systems (gold rule) · Websites · E-commerce stores · Automation and AI · Connecting your tools · Ongoing support.
 
 ---
 
@@ -149,14 +167,38 @@ Based in Mumbai, I lead every project personally and bring in trusted specialist
 
 ---
 
+## 6b. FAQ (`components/Faq.tsx`, also FAQPage structured data)
+
+**Heading:** Questions people ask. **Text:** Something else on your mind? Ask us on the free call.
+
+Plain language, no jargon, one or two sentences each, as a closed accordion:
+- How much will it cost? It depends on what you need. After the free call, you'll get a clear price before any work starts.
+- How long does it take? Most first versions are ready in a few weeks, and you see progress every week along the way.
+- Do I need to understand tech? Not at all. You tell us how your business works. We take care of the tech and show your team how to use it.
+- Do we have to stop using Excel or WhatsApp? No. We can work alongside the tools you already use, and connect them where it saves you time.
+- Will my team actually use it? We build it around how your team already works and train them, so it feels familiar from day one.
+- What happens after it's built? We stay with you: fixing issues, answering questions and improving things as your business grows.
+- What if tech isn't the answer for us? Then we'll tell you on the first call. No hard sell.
+
 ## 7. Contact
 
 On the navy (`night`) band.
 
-**Heading:** Tell us what's slowing your business down.
-**Text:** A short call is enough to see if we can help. No pressure, no jargon.
+**Heading:** Your first call is free.
+**Text:** Tell us what's slowing your business down. If tech can fix it, we'll show you how, in plain words.
 
-**Buttons:** Book a call (gold) · Message on WhatsApp → https://wa.me/917977601610, opening a new tab with the pre-filled message "Hi Imtiyaz, I came across your website and would like to talk about automating parts of my business."
+No buttons on the left: the booking form sits on the right. WhatsApp (pre-filled "Hi Imtiyaz, I came across your website. Here's what's slowing my business down: ") and email are offered as quiet links.
+
+**Booking form ("Book your free call", `components/QuickEnquiry.tsx`, `#enquiry`):** the only way to book the free call (the Google Calendar link is gone, so every booking is on-site and trackable). Every "Book a free call" / "Book a call" button links here. Three steps, one per screen:
+1. What should the call be about? Leads and follow-ups · Payments and invoices · Orders and day-to-day work · Seeing my numbers · Bookings and enquiries · Something else (tap moves on)
+2. How big is your team? Just me · 2 to 10 people · 11 to 50 people · More than 50 (tap moves on)
+3. Where should we call you? Your name · Phone number (+91) · Best time to call (optional: Morning, Afternoon, Evening) · "Request my free call"
+Then: "Thanks, {first name}. It's noted. Imtiyaz will call you on +91 … to talk it through." and "Want to reach us faster? Message on WhatsApp".
+Header: "Book your free call" and "Takes 20 seconds". Copy rule: never write "no pressure".
+
+Requests go to `/api/enquiry` (`app/api/enquiry/route.ts`): saved to `data/leads.jsonl` on the server (git-ignored) and emailed to the site email when `RESEND_API_KEY` is set. Spam: a hidden honeypot field and 5 requests per address per 10 minutes. Fires `generate_lead` on success.
+
+**How it works:** Tell us what it's about and where to call you. · Imtiyaz calls you and understands what's slowing you down. · You get a clear plan to fix it. Below: "Prefer to write? WhatsApp or {email}".
 
 **What happens next:**
 1. You book a short call.

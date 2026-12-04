@@ -11,7 +11,9 @@ export type AnalyticsEvent =
   | "linkedin_click"
   | "see_work_click"
   | "product_click"
-  | "product_idea_send";
+  | "product_idea_send"
+  | "generate_lead"
+  | "enquiry_click";
 
 type Gtag = (command: "event", name: string, params?: Record<string, string>) => void;
 

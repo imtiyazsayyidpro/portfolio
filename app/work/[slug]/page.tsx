@@ -221,8 +221,8 @@ async function Project({
               Want something like this for your business?
             </h2>
             <p className="mt-5 max-w-[520px] text-[18px] text-on-navy">
-              A short call is enough to see if we can help. No pressure, no
-              jargon.
+              Tell us what&apos;s slowing your business down. The first call is
+              free.
             </p>
           </div>
           <BookCallButton location="work" variant="gold" />

@@ -114,7 +114,7 @@ export function Nav({
         </ul>
 
         <div className="flex items-center gap-1">
-          <BookCallButton size="compact" location="nav" />
+          <BookCallButton size="compact" location="nav" label="Book a call" />
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-pill text-ink md:hidden"
